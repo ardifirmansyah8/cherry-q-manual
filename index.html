@@ -157,7 +157,7 @@ main{min-height:70vh}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .carinfo{min-height:58px;display:flex;align-items:center;gap:12px;padding:10px 6px 2px;flex-wrap:wrap}
 .carinfo b{font-size:17px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .tile{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:150px}
 .tile:hover{text-decoration:none;border-color:var(--acc);box-shadow:var(--shadow)}
 .tile h3{font-size:19px}
@@ -373,6 +373,34 @@ th{font-size:13px;color:var(--mute);font-weight:700}
   .qcard{padding:16px}.qq{font-size:18px}
   .hs{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:11.5px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 3px 8px rgba(0,0,0,.25)}
 }
+
+/* emergency contacts and the SPKLU map */
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 10px}
+.ct{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.ct h3{margin:0;font-size:16px;line-height:1.35}
+.ct .num{display:inline-block;margin:6px 0 2px;font-size:24px;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+.ct p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--mute)}
+.ct.sos{background:var(--red2);border-color:transparent}.ct.sos .num,.ct.sos h3{color:var(--red)}
+.ctnote{font-size:13.5px;line-height:1.5;color:var(--mute);margin:10px 0 0}
+.maptools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
+.maptools input{flex:1 1 220px;min-width:0;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
+.maptools input:focus{outline:none;border-color:var(--acc);background:var(--card);box-shadow:0 0 0 4px var(--acc2)}
+.maptools .seg{margin:0;flex:0 0 auto}.maptools .seg button{padding:8px 12px;white-space:nowrap}
+@media (min-width:901px) and (max-width:1120px){.nav a{padding:8px 7px;font-size:14.5px}}
+.mapwrap{position:relative;isolation:isolate;height:min(66vh,560px);min-height:320px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+#map{position:absolute;inset:0;font:inherit}
+.mapmsg{position:absolute;inset:0;z-index:800;display:grid;place-items:center;margin:0;padding:20px;text-align:center;pointer-events:none}
+.mapmsg>span{pointer-events:auto;max-width:440px;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:var(--shadow);padding:12px 16px;font-size:15px;line-height:1.5}
+.mapmsg[hidden]{display:none}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin:10px 2px 0}
+.mleg b{color:var(--ink);font-weight:650}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.mlist{margin-top:14px}.mlist h2{font-size:18px;margin:0 0 4px}
+.mlist button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;cursor:pointer}
+.mlist button.li:hover{background:var(--bg2)}
+.mpop{font:14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;color:#15181d}
+.mpop b{display:block;font-size:15px;margin-bottom:2px}.mpop ul{margin:6px 0;padding-left:18px}.mpop a{font-weight:650}
+@media (max-width:600px){.contacts{grid-template-columns:minmax(0,1fr)}.mapwrap{height:62vh}}
 </style>
 </head>
 <body>
@@ -384,7 +412,7 @@ th{font-size:13px;color:var(--mute);font-weight:700}
     <div class="sres" id="sres" hidden></div>
   </div>
   <nav class="nav" id="nav">
-    <a href="#lampu" data-r="lampu">Lampu peringatan</a><a href="#cara" data-r="cara">Cara</a><a href="#darurat" data-r="darurat">Darurat</a><a href="#tips" data-r="tips">Tips</a><a href="#topik" data-r="topik">Semua topik</a>
+    <a href="#lampu" data-r="lampu">Lampu peringatan</a><a href="#cara" data-r="cara">Cara</a><a href="#darurat" data-r="darurat">Darurat</a><a href="#spklu" data-r="spklu" title="Peta SPKLU">SPKLU</a><a href="#tips" data-r="tips">Tips</a><a href="#topik" data-r="topik">Semua topik</a>
   </nav>
   <button class="tbtn" id="tbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tpop" aria-label="Warna tema" title="Warna tema"><span class="sw cur"></span></button>
   <div class="tpop" id="tpop" role="dialog" aria-label="Warna tema" hidden></div>
@@ -564,6 +592,7 @@ function viewHome() {
     <a class="tile" href="#lampu"><h3>Lampu peringatan menyala?</h3><p>Cari lampunya dari gambar, lalu lihat artinya dan apa yang perlu dilakukan.</p><div class="ic">${sample.map(l => `<img src="${ICON(l.icon)}" alt="">`).join("")}</div></a>
     <a class="tile red" href="#darurat"><h3>Darurat</h3><p>${esc((G.emergency || []).map(id => (SEC.get(id) || {}).plainTitle).filter(Boolean).join(", ") || "Langkah saat keadaan darurat.")}</p></a>
     <a class="tile" href="#cara"><h3>Cara melakukan…</h3><p>${TASKS.length} panduan langkah demi langkah, dari mengisi daya sampai mengganti sekering.</p></a>
+    <a class="tile" href="#spklu"><h3>Peta SPKLU</h3><p>Stasiun pengisian umum di seluruh Indonesia. Cari yang terdekat dari lokasi Anda.</p></a>
     <a class="tile" href="#istilah"><h3>Kamus istilah</h3><p>${G.glossary.length} istilah teknis dan nama fitur, dijelaskan dengan kata sederhana.</p></a>
   </div></section>
   ${common.length ? `<section class="band" style="padding-top:0"><div class="wrap"><h2>Paling sering dibutuhkan</h2><div class="list">${common.map(t => `<a class="li" href="#cara-${esc(t.id)}">${esc(t.title)} <small>${esc((SEC.get(t.sec) || {}).plainTitle || "")}</small></a>`).join("")}</div></div></section>` : ""}
@@ -689,7 +718,7 @@ function viewTips() {
     <div class="crumb"><a href="#">Beranda</a></div>
     <h1>Tips</h1>
     <p class="intro">${esc((G.tips && G.tips.intro) || "")} Tips Chery Q di bawah diringkas dari buku panduan; ketuk tautannya untuk langkah lengkap. Sudah hafal? <a href="#kuis">Coba kuisnya</a>.</p>
-    ${TIPGROUPS.map(g => `<div class="block"><h2>${esc(g.title)}</h2>${g.note ? `<p class="tipnote">${esc(g.note)}</p>` : ""}
+    ${TIPGROUPS.map(g => `<div class="block"><h2>${esc(g.title)}</h2>${g.note ? `<p class="tipnote">${esc(g.note)}</p>` : ""}${g.source === "umum" ? `<p class="tipnote"><a href="#spklu">Cari SPKLU di peta</a> · <a href="#darurat">Nomor penting saat mogok</a></p>` : ""}
       <div class="tiplist">${TIPS.filter(t => t.g === g).map(tipCard).join("")}</div></div>`).join("")}
   </div></section>${footer()}`;
 }
@@ -761,10 +790,229 @@ function viewEmergency() {
     <div class="crumb"><a href="#">Beranda</a></div>
     <h1>Darurat</h1>
     <p class="intro">Langkah-langkah untuk keadaan darurat, diambil dari buku panduan. Buka penjelasan lengkap tiap bagian untuk semua peringatannya.</p>
+    ${contactsHTML()}
     ${secs.map(s => `<div class="block"><h2>${esc(s.plainTitle)}</h2>${(s.tasks || []).filter(t => showV(t.variant)).map(t => taskHTML(t, false, true)).join("") || `<p>${T(s.intro)}</p>`}<p class="srcline"><a href="#bagian-${esc(s.id)}">Penjelasan lengkap →</a></p></div>`).join("")}
     ${red.length ? `<div class="block"><h2>Lampu merah yang perlu tindakan segera</h2><div class="lgrid">${red.map(l => `<a class="lt" href="#lampu-${esc(l.id)}"><span class="ib"><img src="${ICON(l.icon)}" alt=""></span><span>${esc(l.name)}</span></a>`).join("")}</div></div>` : ""}
   </div></section>${footer()}`;
 }
+
+/* ---------- important numbers and the SPKLU map (not from the manual) ---------- */
+// Numbers checked on 2 Dec 2026: chery.co.id/en/after-sales (0800 line, 7x24 road assistance, 50 km from a dealer),
+// Jasa Marga's switch from 14080 to 133 (March 2026), and the national 112 line with its older fallbacks.
+function contactsHTML() {
+  const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+  return `<div class="block" id="kontak"><h2>Nomor penting</h2>
+    <div class="contacts">
+      <div class="ct sos"><h3>Keadaan darurat</h3><a class="num" href="tel:112">112</a>
+        <p>Polisi, ambulans, dan pemadam kebakaran lewat satu nomor. Jika 112 belum tersedia di daerah Anda: polisi <a href="tel:110">110</a>, ambulans <a href="tel:118">118</a> atau <a href="tel:119">119</a>, pemadam kebakaran <a href="tel:113">113</a>.</p></div>
+      <div class="ct"><h3>Chery Indonesia: layanan pelanggan</h3><a class="num" href="tel:08001797979">0800-1-797979</a>
+        <p>Untuk mobil mogok dan pertanyaan servis. Menurut situs Chery Indonesia, bantuan di jalan tersedia 7×24 jam dengan jangkauan nasional, sampai 50 km dari dealer terdekat. Saat menelepon, tanyakan apakah termasuk derek, serta syarat dan biayanya. Email: <a href="mailto:cs@chery.co.id">cs@chery.co.id</a></p></div>
+      <div class="ct"><h3>Mogok di jalan tol</h3><a class="num" href="tel:133">133</a>
+        <p>Call center Jasa Marga, untuk ruas tol yang dikelola Jasa Marga. Ruas tol lain bisa memakai nomor sendiri; lihat papan informasi di jalan tol.</p></div>
+      <div class="ct"><h3>Dealer dan bengkel resmi</h3>
+        <p>${ext("https://chery.co.id/en/dealers", "Daftar dealer resmi di situs Chery")}</p>
+        <p>${ext("https://www.google.com/maps/search/?api=1&query=dealer%20Chery", "Cari bengkel resmi Chery terdekat di Google Maps")}</p>
+        <p><a href="#spklu">Peta SPKLU (stasiun pengisian umum)</a></p></div>
+    </div>
+    <p class="ctnote">Sebelum mobil diderek, baca <a href="#cara-siapkan-derek-truk-datar">cara menyiapkan mobil untuk truk derek datar</a>, dan nyalakan <a href="#cara-nyalakan-lampu-hazard">lampu hazard</a> saat mogok. Nomor dicek pada 2 Desember 2026 dari ${ext("https://chery.co.id/en/after-sales", "chery.co.id")} dan pengumuman Jasa Marga (Maret 2026). Nomor bisa berubah; simpan juga nomor dealer Anda.</p>
+  </div>`;
+}
+
+// Station data comes live from petaspklu.id (powered by PLN); it is not copied into this site.
+const SPKLU_URL = "https://petaspklu.id/api/v1/spklu/all", SPKLU_KEY = "cq-spklu", SPKLU_TTL = 864e5;
+const LEAFLET = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet";
+const TIERS = [["standard", "Standard", "#2f80ed"], ["medium", "Medium", "#12a37a"], ["fast", "Fast", "#ef8a17"], ["ultrafast", "Ultrafast", "#d6336c"]];
+const TIER_RANK = { standard: 0, medium: 1, fast: 2, ultrafast: 3 }, OTHER_TIER = ["", "Lainnya", "#8a929c"];
+const kwOf = w => { const v = parseFloat(String(w ?? "").replace(",", ".").replace(/[^0-9.]/g, "")); return isFinite(v) && v > 0 ? v : 0; };
+const fmtKW = v => String(Math.round(v * 10) / 10).replace(".", ",") + " kW";
+const okLL = (la, lo) => typeof la === "number" && typeof lo === "number" && la > -12 && la < 7 && lo > 94 && lo < 142;
+function slimSpklu(raw) {
+  const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.data) ? raw.data : []), out = [];
+  for (const x of list) {
+    if (!x) continue;
+    const la = parseFloat(x.latitude), lo = parseFloat(x.longitude);
+    if (!okLL(la, lo)) continue;
+    // one row per kind of charger box, with how many boxes of that kind (the feed's jumlah_charger is the station total)
+    const groups = new Map();
+    for (const c of (Array.isArray(x.chargerboxes) ? x.chargerboxes : []).slice(0, 60)) {
+      const name = String(c.nama_chargerbox || "Charger").replace(/^\s*\d+\.\s*/, "").trim().slice(0, 80), kw = kwOf(c.watt), k = name + "|" + kw;
+      if (groups.has(k)) groups.get(k)[3]++; else groups.set(k, [name, kw, TIER_RANK[c.type_charge] ?? -1, 1]);
+    }
+    const b = [...groups.values()].sort((p, q) => q[1] - p[1]);
+    let t = TIER_RANK[x.type_charge] ?? -1, kw = kwOf(x.watt);
+    b.forEach(c => { t = Math.max(t, c[2]); kw = Math.max(kw, c[1]); });
+    out.push({ n: String(x.nama_lokasi || "SPKLU").trim().slice(0, 120), a: String(x.alamat || "").trim().slice(0, 200), c: String(x.kabupaten_kota || "").trim().slice(0, 80), p: String(x.provinsi || "").trim().slice(0, 60), la: +la.toFixed(6), lo: +lo.toFixed(6), t, kw, b });
+  }
+  return out;
+}
+function readSpkluCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(SPKLU_KEY) || "null");
+    if (!c || !Array.isArray(c.s) || typeof c.at !== "number") return null;
+    c.s = c.s.filter(x => x && okLL(x.la, x.lo) && Array.isArray(x.b));
+    return c.s.length ? c : null;
+  } catch (_) { return null; }
+}
+let spkluP = null, leafletP = null;
+function loadSpklu() {
+  if (spkluP) return spkluP;
+  spkluP = (async () => {
+    const cached = readSpkluCache();
+    if (cached && Date.now() - cached.at < SPKLU_TTL) return cached;
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
+    try {
+      const r = await fetch(SPKLU_URL, { signal: ac.signal, headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const s = slimSpklu(await r.json());
+      if (!s.length) throw new Error("data kosong");
+      const c = { at: Date.now(), s };
+      try { localStorage.setItem(SPKLU_KEY, JSON.stringify(c)); } catch (_) {}
+      return c;
+    } catch (e) {
+      if (cached) return Object.assign(cached, { stale: true });   // older data beats no data
+      throw e;
+    } finally { clearTimeout(to); }
+  })();
+  spkluP.catch(() => { spkluP = null; });
+  return spkluP;
+}
+function loadLeaflet() {
+  if (window.L && L.map) return Promise.resolve();
+  if (leafletP) return leafletP;
+  const tag = (el, attrs) => new Promise((ok, no) => { Object.assign(el, attrs); el.crossOrigin = "anonymous"; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+  leafletP = Promise.all([
+    tag(document.createElement("link"), { rel: "stylesheet", href: LEAFLET + ".css", integrity: "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" }),
+    tag(document.createElement("script"), { src: LEAFLET + ".js", integrity: "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" }),
+  ]).then(() => { if (!(window.L && L.map)) throw new Error("Leaflet"); });
+  leafletP.catch(() => { leafletP = null; });
+  return leafletP;
+}
+
+function viewSpklu() {
+  const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+  return `<section class="band"><div class="read" style="max-width:1100px">
+    <div class="crumb"><a href="#">Beranda</a></div>
+    <h1>Peta SPKLU</h1>
+    <p class="intro">Stasiun pengisian kendaraan listrik umum (SPKLU) di seluruh Indonesia. Ketuk titik di peta untuk melihat alamat, daya charger, dan rute.</p>
+    <div class="maptools">
+      <button class="btn" type="button" id="mnear">Cari yang terdekat</button>
+      <input id="mq" type="search" placeholder="Cari kota atau nama tempat" aria-label="Cari SPKLU menurut kota atau nama tempat" autocomplete="off" spellcheck="false">
+      <div class="seg" role="group" aria-label="Saring menurut daya"><button type="button" data-mf="all" class="on" aria-pressed="true">Semua</button><button type="button" data-mf="fast" aria-pressed="false">50 kW ke atas</button></div>
+    </div>
+    <div class="mapwrap"><div id="map" role="region" aria-label="Peta SPKLU"></div><p class="mapmsg" id="mapmsg"><span>Memuat peta SPKLU…</span></p></div>
+    <div class="mleg" id="mleg"></div>
+    <div class="mlist" id="mlist" aria-live="polite"></div>
+    <p class="ctnote">Lokasi Anda hanya dipakai di perangkat ini untuk mengurutkan SPKLU terdekat, dan tidak dikirim ke mana pun.</p>
+    <div class="block"><h2>Sebelum berangkat</h2><ul>
+      <li>Peta ini tidak menunjukkan charger yang sedang kosong atau rusak. Cek ketersediaan, jenis konektor, dan tarif di aplikasi <b>PLN Mobile</b>.</li>
+      <li>Langkah mengisi daya: <a href="#cara-isi-daya-dc">pengisian cepat DC</a> atau <a href="#cara-isi-daya-ac">pengisian AC</a>.</li>
+      <li>Peta lain: ${ext("https://petaspklu.id", "petaspklu.id")} atau ${ext("https://www.google.com/maps/search/?api=1&query=SPKLU", "SPKLU di Google Maps")}.</li>
+    </ul></div>
+    <p class="ctnote">Data SPKLU: ${ext("https://petaspklu.id", "petaspklu.id")} (didukung PLN), dimuat langsung<span id="mdate"></span>. Peta dasar: © kontributor ${ext("https://www.openstreetmap.org/copyright", "OpenStreetMap")}.</p>
+  </div></section>${footer()}`;
+}
+
+let mapObj = null, mapLayer = null, mapMeMark = null, mapData = [], mapShown = [], mapFilter = "all", mapQ = "", mapMe = null, mapQT = 0;
+function dropMap() {
+  if (mapObj) { try { mapObj.remove(); } catch (_) {} }
+  mapObj = mapLayer = mapMeMark = null; mapShown = [];
+}
+const tierOf = r => TIERS[r] || OTHER_TIER;
+const kmBetween = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const fmtKm = k => k < 1 ? Math.round(k * 1000) + " m" : String(Math.round(k * 10) / 10).replace(".", ",") + " km";
+const routeURL = s => `https://www.google.com/maps/dir/?api=1&destination=${Number(s.la).toFixed(6)},${Number(s.lo).toFixed(6)}`;
+function popupHTML(s) {
+  return `<div class="mpop"><b>${esc(s.n)}</b>${esc([s.a, s.c].filter(Boolean).join(", "))}
+    <ul>${s.b.map(c => `<li>${esc(c[0])}: ${c[1] ? esc(fmtKW(c[1])) : "daya tidak tercantum"}${c[3] > 1 ? ` (${c[3]} unit)` : ""}</li>`).join("")}</ul>
+    ${mapMe ? `<div>${esc(fmtKm(kmBetween(mapMe, [s.la, s.lo])))} dari lokasi Anda</div>` : ""}
+    <a href="${routeURL(s)}" target="_blank" rel="noopener">Rute di Google Maps</a></div>`;
+}
+function mapMsg(html) { const m = $("#mapmsg"); if (!m) return; m.hidden = !html; m.innerHTML = html ? `<span>${html}</span>` : ""; }
+function spkluFail() {
+  mapMsg(`Peta SPKLU tidak bisa dimuat sekarang. <button class="btn ghost" type="button" id="mretry" style="height:38px;margin:8px auto 4px;display:flex">Coba lagi</button>Atau buka <a href="https://petaspklu.id" target="_blank" rel="noopener">petaspklu.id</a>, aplikasi PLN Mobile, atau <a href="https://www.google.com/maps/search/?api=1&query=SPKLU" target="_blank" rel="noopener">SPKLU di Google Maps</a>.`);
+}
+function drawSpklu() {
+  const el = $("#map"); if (!el) return;
+  mapMsg("Memuat peta SPKLU…");
+  loadLeaflet().then(() => {
+    if (el !== $("#map")) return;
+    dropMap();
+    mapObj = L.map(el, { preferCanvas: true, worldCopyJump: false, minZoom: 4 }).fitBounds([[-10.5, 95.5], [5.5, 140.5]]);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(mapObj);
+    mapObj.attributionControl.setPrefix(false);
+    mapMsg("Memuat data SPKLU…");
+    return loadSpklu().then(c => {
+      if (el !== $("#map") || !mapObj) return;
+      mapData = c.s;
+      const d = $("#mdate"); if (d) d.textContent = ` (${new Date(c.at).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}${c.stale ? ", data lama karena data baru gagal dimuat" : ""})`;
+      mapLegend(); mapRender(false); mapMsg("");
+      if (mapMe) mapNear(false);
+    });
+  }).catch(() => { if (el === $("#map")) spkluFail(); });
+}
+function mapLegend() {
+  const rng = TIERS.map(() => [Infinity, 0]);
+  mapData.forEach(s => s.b.forEach(c => { if (c[2] >= 0 && c[1]) { rng[c[2]][0] = Math.min(rng[c[2]][0], c[1]); rng[c[2]][1] = Math.max(rng[c[2]][1], c[1]); } }));
+  const el = $("#mleg"); if (!el) return;
+  el.innerHTML = `<span>Warna titik = charger terkuat di lokasi itu:</span>` + TIERS.map((t, i) => `<span><i class="dot" style="background:${t[2]}"></i><b>${t[1]}</b>${rng[i][1] ? ` ${esc(rng[i][0] === rng[i][1] ? fmtKW(rng[i][0]) : fmtKW(rng[i][0]).replace(" kW", "") + "–" + fmtKW(rng[i][1]))}` : ""}</span>`).join("");
+}
+function mapMatches() {
+  const q = norm(mapQ.trim());
+  return mapData.filter(s => (mapFilter === "all" || s.kw >= 50) && (!q || (s._k || (s._k = norm([s.n, s.a, s.c, s.p].join(" ")))).includes(q)));
+}
+function mapRender(fit) {
+  if (!mapObj) return;
+  if (mapLayer) mapLayer.remove();
+  mapLayer = L.layerGroup();
+  mapShown = mapMatches();
+  for (const s of mapShown) {
+    s._m = L.circleMarker([s.la, s.lo], { radius: 6, color: "#ffffff", weight: 1.5, fillColor: tierOf(s.t)[2], fillOpacity: 0.95 }).bindPopup(() => popupHTML(s), { maxWidth: 280 }).addTo(mapLayer);
+  }
+  mapLayer.addTo(mapObj);
+  if (fit && mapShown.length) mapObj.fitBounds(L.latLngBounds(mapShown.map(s => [s.la, s.lo])).pad(0.15), { maxZoom: 14 });
+  const q = mapQ.trim();
+  if (q) mapList(`${mapShown.length ? mapShown.length : "Tidak ada"} SPKLU cocok dengan “${esc(q)}”`, mapShown.slice(0, 8));
+  else if (!mapMe) mapList(`${mapShown.length} SPKLU di peta`, []);
+}
+function mapList(title, items) {
+  const el = $("#mlist"); if (!el) return;
+  el.innerHTML = `<h2>${title}</h2>` + items.map(s => `<button type="button" class="li" data-ms="${mapShown.indexOf(s)}"><span><b>${esc(s.n)}</b> · ${esc(s.kw ? fmtKW(s.kw) : tierOf(s.t)[1])}<br><span class="mute" style="font-size:14px">${esc([s.a, s.c].filter(Boolean).join(", "))}</span></span><small>${mapMe ? esc(fmtKm(kmBetween(mapMe, [s.la, s.lo]))) : ""}</small></button>`).join("");
+}
+function mapNear(ask) {
+  const done = () => {
+    if (!mapObj || !mapData.length) return;
+    if (mapMeMark) mapMeMark.remove();
+    mapMeMark = L.circleMarker(mapMe, { radius: 9, color: "#ffffff", weight: 3, fillColor: "#111827", fillOpacity: 1 }).bindTooltip("Lokasi Anda").addTo(mapObj);
+    const near = mapMatches().map(s => [kmBetween(mapMe, [s.la, s.lo]), s]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);
+    mapList("SPKLU terdekat dari lokasi Anda", near);
+    if (near.length) mapObj.fitBounds(L.latLngBounds([mapMe, ...near.slice(0, 4).map(s => [s.la, s.lo])]).pad(0.2), { maxZoom: 15 });
+  };
+  if (!ask) return done();
+  if (!navigator.geolocation) { mapList("Lokasi tidak tersedia di browser ini. Ketik nama kota di kotak pencarian.", []); return; }
+  const b = $("#mnear"); if (b) { b.disabled = true; b.textContent = "Mencari lokasi…"; }
+  navigator.geolocation.getCurrentPosition(p => {
+    if (b) { b.disabled = false; b.textContent = "Cari yang terdekat"; }
+    const la = +p.coords.latitude, lo = +p.coords.longitude;
+    if (!isFinite(la) || !isFinite(lo)) return;
+    mapMe = [la, lo]; mapQ = ""; const q = $("#mq"); if (q) q.value = "";
+    mapRender(false); done();
+  }, () => {
+    if (b) { b.disabled = false; b.textContent = "Cari yang terdekat"; }
+    mapList("Lokasi tidak bisa dipakai. Izinkan akses lokasi di browser, atau ketik nama kota di kotak pencarian.", []);
+  }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#mnear")) { mapNear(true); return; }
+  if (e.target.closest("#mretry")) { drawSpklu(); return; }
+  const f = e.target.closest("[data-mf]");
+  if (f) { mapFilter = f.dataset.mf; document.querySelectorAll("[data-mf]").forEach(x => { x.classList.toggle("on", x === f); x.setAttribute("aria-pressed", x === f); }); mapRender(!!mapQ.trim()); if (mapMe && !mapQ.trim()) mapNear(false); return; }
+  const it = e.target.closest("[data-ms]");
+  if (it && mapObj) { const s = mapShown[+it.dataset.ms]; if (s && s._m) { mapObj.setView([s.la, s.lo], Math.max(mapObj.getZoom(), 15)); s._m.openPopup(); $(".mapwrap").scrollIntoView({ block: "nearest" }); } }
+});
+document.addEventListener("input", e => {
+  if (e.target.id !== "mq") return;
+  clearTimeout(mapQT); mapQT = setTimeout(() => { mapQ = e.target.value; mapRender(!!mapQ.trim()); if (!mapQ.trim() && mapMe) mapNear(false); }, 250);
+});
 
 function viewGlossary() {
   const sorted = [...TERMS].map((t, i) => ({ ...t, i })).sort((a, b) => a.term.localeCompare(b.term, "id"));
@@ -842,6 +1090,8 @@ SECS.forEach(s => {
 });
 TASKS.forEach(t => addDoc("Cara", t.title, [t.context || "", ...t.steps].join(" "), "#cara-" + t.id, { sub: SEC.get(t.sec).plainTitle, w: 1.4, v: t.variant, pages: t.pages, secId: t.sec }));
 addDoc("Bagian", "Kuis lampu & baterai", "kuis quiz tebak uji lampu peringatan ikon fakta baterai skor", "#kuis", { sub: "Latihan", w: 1 });
+addDoc("Bagian", "Peta SPKLU", "spklu stasiun pengisian kendaraan listrik umum charging station charger isi daya cas peta lokasi terdekat pln mobile fast ultrafast", "#spklu", { sub: "Stasiun pengisian umum di seluruh Indonesia", w: 1.5 });
+addDoc("Bagian", "Nomor penting: darurat, derek, bengkel resmi", "nomor telepon kontak darurat derek towing mogok bantuan jalan bengkel resmi dealer servis call center layanan pelanggan 112 polisi ambulans pemadam jalan tol jasa marga 133", "#darurat", { sub: "Kontak saat mobil bermasalah", w: 1.5 });
 addDoc("Bagian", "Mulai di sini", "pemilik baru pemula mulai belajar daftar dasar menyalakan mengisi daya", "#mulai", { sub: "Untuk pemilik baru", w: 1 });
 LIGHTS.forEach(l => addDoc("Lampu", l.name, l.means + " " + l.todo + " " + l.color + " " + (l.group || ""), "#lampu-" + l.id, { icon: l.icon, w: 1.3, v: l.variant, pages: l.pages, secId: l.sec }));
 TIPS.forEach(t => addDoc("Tips", t.title, t.text, "#tips--" + t.key, { sub: t.g.source === "umum" ? "Saran umum, bukan dari buku panduan" : "Tips · " + t.g.title, w: 1.1, pages: t.pages }));
@@ -1097,6 +1347,7 @@ let prevH = null;
 function render() {
   const h = decodeURIComponent(location.hash.slice(1));
   termSeen = new Set();
+  dropMap();
   let html, r = "beranda", after = null;
   let m;
   if (!h || h === "beranda") { html = viewHome(); after = drawCar; }
@@ -1107,6 +1358,7 @@ function render() {
   else if (h === "kuis") { html = viewQuiz(prevH !== "kuis"); r = ""; }
   else if (h === "mulai") { html = viewStarter(); r = ""; }
   else if (h === "darurat") { html = viewEmergency(); r = "darurat"; }
+  else if (h === "spklu") { html = viewSpklu(); r = "spklu"; after = drawSpklu; }
   else if (h === "topik") { html = viewTopics(); r = "topik"; }
   else if ((m = h.match(/^topik-(.+)$/))) { html = viewTopics(m[1]); r = "topik"; }
   else if ((m = h.match(/^bagian-(.+?)(?:--(\d+))?$/))) { html = viewSection(m[1]); r = "topik"; if (m[2]) after = () => { const el = document.getElementById("topic-" + m[2]); if (el) el.scrollIntoView({ block: "start" }); }; }

@@ -15,3 +15,9 @@ python3 -m http.server 8000
 ```
 
 lalu buka http://localhost:8000. Model 3D memakai three.js dari cdn.jsdelivr.net, dan huruf dari Google Fonts.
+
+## Nomor penting dan Peta SPKLU
+
+Halaman Darurat memuat nomor penting (112, layanan pelanggan Chery Indonesia, call center Jasa Marga 133) yang dicek pada 2 Desember 2026. Nomor bisa berubah; cek ulang secara berkala.
+
+Peta SPKLU (`#spklu`) memuat data stasiun pengisian langsung dari [petaspklu.id](https://petaspklu.id) (didukung PLN) saat halaman dibuka; data itu tidak disalin ke repositori ini. Peta dasar dari [OpenStreetMap](https://www.openstreetmap.org/copyright), digambar dengan Leaflet. Lokasi pengguna hanya dipakai di browser untuk mengurutkan SPKLU terdekat.
