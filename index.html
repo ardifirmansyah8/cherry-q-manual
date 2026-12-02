@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>try{var d=document.documentElement,p=localStorage.getItem("cq-paint"),m=localStorage.getItem("cq-mode");if(p==="spark"||p==="oat"||p==="dusk")d.setAttribute("data-paint",p);if(m==="light"||m==="dark")d.setAttribute("data-theme",m);}catch(e){}</script>
+<title>Panduan Pintar Chery Q</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, practical, reassuring — the glovebox quick card a good dealer would hand you.
+   IDEA: the car's own instrument cluster: light colours mean something (red act now, amber check, green/blue info).
+   PICTURE: the car itself, with tappable parts; warning-light icons as the second picture.
+   COLOUR and TYPE: white paper, graphite ink, one cobalt for action; red/amber/green only as signal. Plus Jakarta Sans.
+   LAYOUT: search first, then the car; content column 720px for reading, wide bands for grids; phone-first with a bottom tab bar. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#101215);--bg2:light-dark(#f3f4f6,#181b20);--card:light-dark(#ffffff,#1b1f25);
+  --ink:light-dark(#15181d,#eceef1);--mute:light-dark(#5d6470,#9aa3af);--line:light-dark(#e2e5e9,#2a2f37);
+  --acc:light-dark(#1f4fd8,#7ea2ff);--acc2:light-dark(#e8eefc,#1a2441);
+  --red:light-dark(#c8102e,#ff6b6b);--red2:light-dark(#fdecee,#3a1a1e);
+  --amb:light-dark(#b45309,#fbbf24);--amb2:light-dark(#fff4e0,#33270f);
+  --grn:light-dark(#0f7b4a,#4ade80);--grn2:light-dark(#e6f6ee,#11291d);
+  --blu:light-dark(#1d66c9,#60a5fa);--blu2:light-dark(#e7f0fc,#13233a);
+  --r:14px;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* car-colour themes: Spark White, Oat Latte, Dusk Purple (colours sampled from product photos) */
+:root{--onacc:light-dark(#fff,#0b1020);--pin:#1f4fd8;--paint:#1f4fd8;--tint:var(--bg)}
+:root[data-paint=spark]{--paint:#f4f4f2;--pin:#17181b;--tint:light-dark(#f4f4f3,#16171a);
+  --bg:light-dark(#ffffff,#0f1012);--bg2:light-dark(#f2f3f4,#18191c);--card:light-dark(#ffffff,#1d1e22);
+  --ink:light-dark(#111214,#f3f4f5);--mute:light-dark(#5a5e65,#a3a7ad);--line:light-dark(#e3e4e6,#2b2d31);
+  --acc:light-dark(#17181b,#f3f4f5);--acc2:light-dark(#e9eaec,#2c2e33);--onacc:light-dark(#fff,#111214)}
+:root[data-paint=oat]{--paint:#e2d8cc;--pin:#82512a;--tint:light-dark(#f2e8da,#201b14);
+  --bg:light-dark(#fdfbf7,#15130f);--bg2:light-dark(#f4eee4,#1e1b16);--card:light-dark(#fffdf9,#24201a);
+  --ink:light-dark(#1f1a14,#f2ece3);--mute:light-dark(#675d52,#ada396);--line:light-dark(#e7dfd2,#332d25);
+  --acc:light-dark(#82512a,#e3c59c);--acc2:light-dark(#f2e5d3,#33291c);--onacc:light-dark(#fff,#1b140c)}
+:root[data-paint=dusk]{--paint:#b08acb;--pin:#6c3fa3;--tint:light-dark(#efe4f9,#1f172a);
+  --bg:light-dark(#fdfcff,#121016);--bg2:light-dark(#f4f0fa,#1b1722);--card:light-dark(#ffffff,#211c29);
+  --ink:light-dark(#1b1622,#efeaf5);--mute:light-dark(#625a6e,#a99fb6);--line:light-dark(#e6dfef,#2f283a);
+  --acc:light-dark(#683b9c,#c9a6ee);--acc2:light-dark(#efe6fa,#2d2241);--onacc:light-dark(#fff,#160f1f)}
+/* Spark White uses graphite as its accent, so inline links need an underline to stand out from text */
+:root[data-paint=spark] main :not(.letters)>a:not([class]),:root[data-paint=spark] a.src{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;font-weight:750;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:700}
+.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{position:relative;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px)}
+.logo{font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.01em;font-size:17px}
+.logo span{color:var(--mute);font-weight:600}
+.logo:hover{text-decoration:none}
+.sbox{position:relative;flex:1;max-width:520px}
+.sbox input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px 0 42px;font:inherit;font-size:16px}
+.sbox input:focus{outline:none;border-color:var(--acc);background:var(--card);box-shadow:0 0 0 4px var(--acc2)}
+.sbox svg{position:absolute;left:13px;top:13px;width:18px;height:18px;color:var(--mute)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:8px 11px;border-radius:9px;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:var(--bg2);text-decoration:none}
+.nav a.on{background:var(--acc2);color:var(--acc)}
+.sres{position:absolute;left:0;right:0;top:50px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);max-height:min(70vh,620px);overflow:auto;padding:6px}
+.sres[hidden]{display:none}
+.sg{font-size:12px;font-weight:700;color:var(--mute);padding:10px 10px 4px;text-transform:none}
+.si{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink)}
+.si:hover,.si.sel{background:var(--bg2);text-decoration:none}
+.si img{width:34px;height:34px;object-fit:contain;flex:none}
+.si b{display:block;font-weight:650}
+.si small{display:block;color:var(--mute);font-size:13px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;border-radius:3px;padding:0 1px}
+
+/* layout */
+main{min-height:70vh}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.read{max-width:760px;margin:0 auto}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
+.crumb a{color:var(--mute)}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--mute);margin:12px 0 20px;max-width:34ch}
+.bigsearch{display:flex;gap:8px}
+.bigsearch input{flex:1;height:54px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:0 16px;font:inherit;font-size:17px}
+.bigsearch input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.car{background:var(--bg2);border-radius:20px;padding:12px;position:relative}
+.cartabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.cartabs button{border:0;background:none;padding:7px 12px;border-radius:9px;font-weight:650;font-size:14px;color:var(--mute)}
+.cartabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.stage{position:relative;border-radius:12px;overflow:hidden;background:#e9e9e9}
+.stage img{display:block;width:100%;height:auto}
+.s3d{aspect-ratio:1210/665;background:radial-gradient(120% 100% at 50% 25%,light-dark(#ffffff,#30353d),light-dark(#dde0e4,#16191d))}
+.s3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.s3dmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute);font-size:15px}
+.s3dhint{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);font-size:13px;color:var(--mute);pointer-events:none}
+.parts3d button{padding:5px 12px}
+.parts3d button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+.parts3d button.sel{box-shadow:0 0 0 2px var(--acc)}
+.parts3d button.all{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.parts3d button:disabled{opacity:.5;cursor:default}
+.s3dnote{margin:6px 6px 0;font-size:13px;color:var(--mute)}
+.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;background:var(--pin);color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 4px 10px rgba(0,0,0,.25);display:grid;place-items:center;padding:0}
+.hs:hover,.hs.on{background:var(--ink);color:var(--bg);transform:scale(1.12);z-index:2}
+.hs.on{box-shadow:0 0 0 4px rgba(255,255,255,.85),0 0 0 7px var(--pin)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:8px 4px 2px}
+.legend button{border:0;background:var(--card);border-radius:999px;padding:5px 11px 5px 5px;font-size:13.5px;font-weight:600;display:inline-flex;gap:7px;align-items:center;min-height:34px}
+.legend button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--pin);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.legend button.on{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:no-preference){.hs{transition:transform .15s}.hs.pulse{animation:pulse 2.2s ease-out 1}}
+@keyframes pulse{0%{box-shadow:0 0 0 4px rgba(255,255,255,.85),0 0 0 4px color-mix(in srgb,var(--pin) 50%,transparent)}100%{box-shadow:0 0 0 4px rgba(255,255,255,.85),0 0 0 22px color-mix(in srgb,var(--pin) 0%,transparent)}}
+/* tips */
+.bhead{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.bhead a{font-weight:650;font-size:15px}
+.tiplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.tiplist.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;scroll-margin-top:90px}
+.tip h3{font-size:17px;margin:0 0 6px}
+.tip p{margin:0;font-size:15.5px;line-height:1.55}
+.tip .srcline{margin-top:10px;font-size:13.5px;color:var(--mute)}
+.tip.umum{border-style:dashed;background:var(--bg2)}
+.tip.hl{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tipnote{padding:12px 14px;border-radius:12px;background:var(--amb2);font-size:14.5px;line-height:1.5;margin:10px 0 0}
+.heroband{background:linear-gradient(180deg,var(--tint),var(--bg) 85%)}
+.sw{display:inline-block;flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,var(--c) 0 58%,#1c1d20 58%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 0 0 1px light-dark(transparent,rgba(255,255,255,.25))}
+.sw.plain{background:var(--c)}
+.sw.cur{--c:var(--paint)}
+:root:not([data-paint]) .sw.cur{background:var(--paint)}
+.paintrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:18px;font-size:14px;color:var(--mute)}
+.paintrow>span{flex-basis:100%}
+.paintrow button,.tp-paints button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px 5px 5px;font-size:14px;font-weight:600;color:var(--ink)}
+.paintrow button:hover,.tp-paints button:hover{border-color:var(--acc)}
+.paintrow button.on,.tp-paints button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tbtn{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;padding:0}
+.tbtn:hover,.tbtn[aria-expanded=true]{border-color:var(--acc)}
+.tpop{position:absolute;right:max(3vw,14px);top:calc(100% + 4px);z-index:50;width:min(330px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px 16px}
+.tpop[hidden]{display:none}
+.tp-h{margin:0;font-weight:750;font-size:15px}
+.tp-sub{margin:2px 0 10px;font-size:13.5px;color:var(--mute)}
+.tp-paints{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.tp-paints button{border-radius:12px;padding:8px 12px 8px 8px}
+.tp-paints button .sw{width:28px;height:28px}
+.tp-paints button.on::after{content:"✓";margin-left:auto;color:var(--acc);font-weight:800}
+.seg{display:flex;gap:4px;background:var(--bg2);border-radius:12px;padding:4px;margin-top:8px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 4px;font-size:14px;font-weight:650;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.carinfo{min-height:58px;display:flex;align-items:center;gap:12px;padding:10px 6px 2px;flex-wrap:wrap}
+.carinfo b{font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:150px}
+.tile:hover{text-decoration:none;border-color:var(--acc);box-shadow:var(--shadow)}
+.tile h3{font-size:19px}
+.tile p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.tile .ic{display:flex;gap:6px;margin-top:auto}
+.tile .ic img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}
+.tile.red{background:var(--red2);border-color:transparent}
+.tile.red h3{color:var(--red)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin-top:14px}
+.li{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+.li:hover{text-decoration:none;color:var(--acc)}
+.li small{color:var(--mute);margin-left:auto;white-space:nowrap;font-size:13px}
+.chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.chap a{display:block;padding:14px 16px;border-radius:12px;background:var(--bg2);color:var(--ink)}
+.chap a:hover{text-decoration:none;background:var(--acc2)}
+.chap b{display:block}
+.chap small{color:var(--mute)}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.foot p{max-width:76ch;margin:0 0 8px}
+
+/* section */
+.sechead{padding-bottom:6px}
+.sechead .orig{color:var(--mute);font-size:15px;margin-top:8px}
+.intro{font-size:19px;line-height:1.55;margin:18px 0}
+.keys{background:var(--acc2);border-radius:var(--r);padding:18px 20px;margin:22px 0}
+.keys h3{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.keys ul{margin:0;padding-left:20px}
+.keys li{margin:5px 0}
+.block{margin:34px 0 0}
+.block>h2{margin-bottom:14px}
+.task{border:1px solid var(--line);border-radius:var(--r);margin:10px 0;background:var(--card)}
+.task>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:700;cursor:pointer}
+.task>summary::-webkit-details-marker{display:none}
+.task>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-left:auto;flex:none}
+.task[open]>summary::after{transform:rotate(225deg)}
+.task .tb{padding:0 16px 16px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg2);color:var(--mute);white-space:nowrap}
+.badge.A,.badge.B{background:var(--acc2);color:var(--acc)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:8px 8px 8px 46px;border-radius:10px;min-height:40px}
+ol.steps>li::before{content:counter(s);position:absolute;left:6px;top:6px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.steps.check>li{cursor:pointer}
+ol.steps>li.done{color:var(--mute);text-decoration:line-through}
+ol.steps>li.done::before{content:"✓";background:var(--grn)}
+.safety{display:grid;gap:8px}
+.sf{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:var(--bg2);align-items:flex-start}
+.sf .lv{flex:none;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;margin-top:2px;white-space:nowrap}
+.lv.peringatan{background:var(--red);color:#fff}
+.lv.perhatian{background:var(--amb);color:#fff}
+.lv.lingkungan{background:var(--grn);color:#fff}
+.lv.baca{background:var(--blu);color:#fff}
+.lv.info{background:var(--mute);color:#fff}
+.topic{margin:30px 0 0;padding-top:4px}
+.topic>h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.topic>h3 a.src{font-size:13px;font-weight:600;margin-left:auto;color:var(--mute)}
+.topic p{margin:10px 0}
+.topic ul{padding-left:22px}
+.topic h4{font-size:16px;font-weight:700;margin:22px 0 4px}
+.topic p.lead-in{font-weight:650;margin-bottom:4px}
+.note ul{margin:6px 0 0;padding-left:20px}
+figure{margin:16px 0;background:#f2f2f2;border-radius:12px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#f2f2f2}
+figcaption{font-size:14px;color:#3d4450;padding:8px 12px;background:#e9eaec}
+.note{border-left:4px solid var(--mute);background:var(--bg2);padding:12px 14px;border-radius:0 12px 12px 0;margin:14px 0}
+.note.peringatan{border-color:var(--red);background:var(--red2)}
+.note.perhatian{border-color:var(--amb);background:var(--amb2)}
+.note.lingkungan{border-color:var(--grn);background:var(--grn2)}
+.note.baca,.note.info{border-color:var(--blu);background:var(--blu2)}
+.note b{display:block;font-size:13px;margin-bottom:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+.term{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
+.pop{position:fixed;z-index:60;max-width:min(340px,92vw);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:var(--shadow)}
+.pop b{display:block;margin-bottom:2px}
+.pop a{color:inherit;text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{max-width:48%;color:var(--ink);font-weight:650}
+.pager small{display:block;color:var(--mute);font-weight:500}
+.vpick{border:1px dashed var(--acc);border-radius:var(--r);padding:14px;margin:18px 0;background:var(--acc2)}
+.vpick .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.vpick button{border:2px solid transparent;border-radius:12px;background:var(--card);padding:8px;text-align:left;font-weight:700}
+.vpick button.on{border-color:var(--acc)}
+.vpick img{display:block;width:100%;border-radius:8px;margin-bottom:6px;background:#eee}
+.vbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin:10px 0}
+.vbar button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-weight:650;font-size:14px}
+.vbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.srcline{font-size:14px;color:var(--mute);margin-top:6px}
+
+/* lights */
+.lfilter{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.lfilter button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:650;font-size:14px;display:inline-flex;gap:7px;align-items:center}
+.lfilter button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.merah{background:#e11d2e}.dot.kuning{background:#f59e0b}.dot.hijau{background:#16a34a}.dot.biru{background:#2563eb}.dot.putih{background:#a3a3a3}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:14px}
+.lt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:center;font-size:13px;line-height:1.3;font-weight:600}
+.lt:hover,.lt.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);text-decoration:none}
+.lt .ib{background:#fff;border-radius:10px;width:100%;height:64px;display:grid;place-items:center;padding:6px}
+.lt img{max-height:52px;width:auto;max-width:100%;object-fit:contain}
+.lt .u{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+.u.darurat{background:#c8102e;color:#fff}.u.periksa{background:#f59e0b;color:#1a1200}.u.info{background:var(--bg2);color:var(--mute)}
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(10,12,16,.45)}
+.sheet[hidden]{display:none}
+.sheetin{background:var(--card);width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px 28px;position:relative}
+@media(min-width:760px){.sheet{place-items:center}.sheetin{border-radius:20px}}
+.sheetin .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg2);font-size:20px}
+.lhead{display:flex;gap:16px;align-items:center}
+.lhead .ib{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;flex:none}
+.lhead img{height:64px;width:auto;display:block}
+.kv{margin:16px 0 0}
+.kv h3{font-size:14px;color:var(--mute);margin:16px 0 4px}
+.kv p{margin:0;font-size:17px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:var(--onacc);font-weight:700;font-size:16px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:var(--bg2);color:var(--ink)}
+
+/* original page */
+.pgview{max-width:820px;margin:0 auto}
+.pgimg{background:#fff;box-shadow:var(--shadow);border-radius:4px;overflow:hidden}
+.pgimg img{display:block;width:100%}
+.pgnav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:12px 0;flex-wrap:wrap}
+
+/* glossary */
+.gl{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.gi{padding:14px 0;border-bottom:1px solid var(--line)}
+.gi b{font-size:17px}
+.gi p{margin:4px 0 0}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0}
+.letters a{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--bg2);font-weight:700;color:var(--ink)}
+
+/* learning: battery meter, starter checklist, quiz */
+.batt{display:flex;align-items:center;gap:14px}
+.cells{flex:1;display:grid;gap:3px;padding:3px;height:28px;border:2px solid var(--ink);border-radius:8px;position:relative;margin-right:6px}
+.cells::after{content:"";position:absolute;right:-7px;top:50%;width:4px;height:10px;margin-top:-5px;border-radius:0 3px 3px 0;background:var(--ink)}
+.cells i{border-radius:3px;background:var(--bg2)}
+.cells i.on{background:var(--acc)}
+.batt b{flex:none;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.2em;text-align:right}
+@media (prefers-reduced-motion:no-preference){.cells i.new{animation:charge .5s ease-out 1;transform-origin:50% 100%}#app.enter{animation:enter .14s ease-out 1}}
+@keyframes charge{0%{transform:scaleY(.25)}65%{transform:scaleY(1.12)}100%{transform:none}}
+@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.starter{list-style:none;padding:0;margin:20px 0 0}
+.starter li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:60px}
+.starter a{flex:1;color:var(--ink);font-weight:650;padding:9px 0;line-height:1.35}
+.starter a small{display:block;color:var(--mute);font-weight:500;font-size:13.5px}
+.starter li.done a{color:var(--mute)}
+.ck{flex:none;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.ck span{width:28px;height:28px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center}
+.ck.on span{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.nextline{margin:24px 0 0}
+.nextline .btn,.nextbar .btn{height:auto;min-height:46px;padding:10px 18px;line-height:1.3}
+.nextbar{margin-top:28px;padding:16px 18px;border-radius:var(--r);background:var(--acc2)}
+.nextbar p{margin:10px 0 0;font-size:15.5px}
+.qhead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+.qcard{margin-top:18px;padding:22px;border-radius:20px;background:var(--bg2)}
+.qcard:focus{outline:none}
+.qq{font-size:20px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:0 0 16px}
+.qicon{width:136px;height:136px;margin:0 auto 18px;display:grid;place-items:center;background:#fff;border-radius:24px;border:1px solid var(--line)}
+.qicon img{width:100px;height:100px;object-fit:contain}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16.5px;font-weight:600;line-height:1.3;position:relative}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt kbd{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg2);font:inherit;font-size:14px;font-weight:700;color:var(--mute)}
+.opt.ok{border-color:var(--grn);background:var(--grn2)}
+.opt.no{border-color:var(--red);background:var(--red2)}
+.opt.dim{opacity:.55}
+.opt .mk{margin-left:auto;color:var(--grn);display:grid}
+.opts.icons{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.icons .opt{flex-direction:column;justify-content:center;min-height:128px;text-align:center;gap:8px;padding:30px 10px 12px}
+.opts.icons .opt kbd{position:absolute;left:10px;top:10px}
+.opts.icons .opt .mk{position:absolute;right:10px;top:12px;margin:0}
+.opts.icons .opt img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:12px;padding:6px}
+.opts.icons .opt span{font-size:14px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:16px;line-height:1.5}
+.fb.ok{background:var(--grn2)}.fb.no{background:var(--red2)}
+.fb .srcline{margin:8px 0 0;font-size:14px}
+.qnext{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:16px}
+.qhint{margin:14px 0 0;font-size:14px}
+@media (hover:none){.kbdhint{display:none}}
+.qscore{font-size:clamp(56px,10vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:24px 0 8px}
+.qscore span{font-size:.42em;color:var(--mute);letter-spacing:0}
+.qmsg{font-size:20px;font-weight:650;margin:0 0 4px}
+.qres h2{margin-top:28px;font-size:20px}
+.li.mrow{align-items:center}
+.mrow img{flex:none;width:40px;height:40px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;border:1px solid var(--line)}
+
+/* mobile tab bar */
+.tabbar{display:none}
+@media (max-width:900px){
+  .nav{display:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:650;color:var(--mute);padding:4px 0;min-height:44px;justify-content:center}
+  .tabbar a.on{color:var(--acc)}
+  .tabbar svg{width:22px;height:22px}
+  body{padding-bottom:70px}
+  html{scroll-padding-bottom:84px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .list{grid-template-columns:minmax(0,1fr)}
+  .tiplist,.tiplist.three{grid-template-columns:minmax(0,1fr)}
+  .li{flex-wrap:wrap;row-gap:2px}.li small{flex-basis:100%;margin-left:0;white-space:normal}
+}
+@media (max-width:600px){
+  .logo span{display:none}
+  .tiles{gap:10px}.tile{min-height:0;padding:14px}
+  .intro{font-size:17px}
+  .lgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .s3d{aspect-ratio:4/3}
+  .qcard{padding:16px}.qq{font-size:18px}
+  .hs{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:11.5px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 3px 8px rgba(0,0,0,.25)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="logo" href="#">Panduan Pintar <span>Chery Q</span></a>
+  <div class="sbox">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+    <input id="q" type="search" placeholder="Cari: tekanan ban, cara isi daya, lampu merah…" autocomplete="off" spellcheck="false" aria-label="Cari di panduan">
+    <div class="sres" id="sres" hidden></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#lampu" data-r="lampu">Lampu peringatan</a><a href="#cara" data-r="cara">Cara</a><a href="#darurat" data-r="darurat">Darurat</a><a href="#tips" data-r="tips">Tips</a><a href="#topik" data-r="topik">Semua topik</a>
+  </nav>
+  <button class="tbtn" id="tbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tpop" aria-label="Warna tema" title="Warna tema"><span class="sw cur"></span></button>
+  <div class="tpop" id="tpop" role="dialog" aria-label="Warna tema" hidden></div>
+</div></header>
+<main id="app"><p class="band">Memuat panduan…</p></main>
+<nav class="tabbar" id="tabbar">
+  <a href="#" data-r="beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Beranda</a>
+  <a href="#lampu" data-r="lampu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>Lampu</a>
+  <a href="#cara" data-r="cara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg>Cara</a>
+  <a href="#darurat" data-r="darurat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16v.5" stroke-linecap="round"/></svg>Darurat</a>
+  <a href="#topik" data-r="topik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Topik</a>
+</nav>
+<div class="sheet" id="sheet" hidden><div class="sheetin" id="sheetin" role="dialog" aria-modal="true"></div></div>
+<script src="content.js"></script>
+<script src="pages-data.js"></script>
+<script>
+{
+const G = window.GUIDE;
+const app = document.getElementById("app");
+if (!G) { app.innerHTML = '<p class="band">File content.js tidak ditemukan. Simpan index.html bersama content.js, figs dan pages.</p>'; throw new Error("no content"); }
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const toks = s => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
+/* ---------- theme ---------- */
+const PAINTS = [
+  { id: "spark", name: "Spark White", c: "#f4f4f2" },
+  { id: "oat", name: "Oat Latte", c: "#e2d8cc" },
+  { id: "dusk", name: "Dusk Purple", c: "#b08acb" },
+  { id: "std", name: "Standar (biru)", c: "#1f4fd8", plain: true },
+];
+const MODES = [["auto", "Otomatis"], ["light", "Terang"], ["dark", "Gelap"]];
+const root = document.documentElement;
+const curPaint = () => root.getAttribute("data-paint") || "std";
+const curMode = () => root.getAttribute("data-theme") || "auto";
+const paintBtn = p => `<button type="button" data-paint="${p.id}" class="${curPaint() === p.id ? "on" : ""}" aria-pressed="${curPaint() === p.id}"><span class="sw${p.plain ? " plain" : ""}" style="--c:${p.c}"></span>${esc(p.name)}</button>`;
+const tbtn = document.getElementById("tbtn"), tpop = document.getElementById("tpop");
+function paintHex() { const p = PAINTS.find(x => x.id === curPaint()); return p && !p.plain ? p.c : "#f4f4f2"; }
+function syncTheme() {
+  if (window.CAR3D && window.CAR3D.ok) window.CAR3D.setPaint(paintHex());
+  document.querySelectorAll("button[data-paint]").forEach(b => { const on = b.dataset.paint === curPaint(); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  document.querySelectorAll("button[data-mode]").forEach(b => { const on = b.dataset.mode === curMode(); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const p = PAINTS.find(x => x.id === curPaint());
+  tbtn.title = "Warna tema: " + p.name; tbtn.setAttribute("aria-label", "Warna tema: " + p.name);
+  requestAnimationFrame(() => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.body).backgroundColor; });
+}
+function setPaint(id) {
+  if (!PAINTS.some(p => p.id === id)) return;
+  if (id === "std") root.removeAttribute("data-paint"); else root.setAttribute("data-paint", id);
+  store.set("cq-paint", id); syncTheme();
+}
+function setMode(m) {
+  if (m === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", m);
+  store.set("cq-mode", m); syncTheme();
+}
+tpop.innerHTML = `<p class="tp-h">Warna tema</p><p class="tp-sub">Samakan tampilan panduan dengan warna Chery Q Anda.</p>
+  <div class="tp-paints">${PAINTS.map(paintBtn).join("")}</div>
+  <p class="tp-h">Tampilan</p><div class="seg" role="group" aria-label="Terang atau gelap">${MODES.map(([k, n]) => `<button type="button" data-mode="${k}">${n}</button>`).join("")}</div>`;
+function openPop(open, focus) { tpop.hidden = !open; tbtn.setAttribute("aria-expanded", String(open)); if (open && focus) { const b = tpop.querySelector("button.on") || tpop.querySelector("button"); b && b.focus(); } }
+document.addEventListener("click", e => {
+  const pb = e.target.closest("button[data-paint]"); if (pb) { setPaint(pb.dataset.paint); return; }
+  const mb = e.target.closest("button[data-mode]"); if (mb) { setMode(mb.dataset.mode); return; }
+  if (e.target.closest("#tbtn")) { openPop(tpop.hidden, e.detail === 0); return; } /* detail 0 = opened from the keyboard */
+  if (!tpop.hidden && !e.target.closest("#tpop")) openPop(false);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !tpop.hidden) { openPop(false); tbtn.focus(); } });
+syncTheme();
+
+const label = pdf => pdf < 13 ? ["i","ii","iii","iv","v","vi","vii","viii","ix","x","xi","xii"][pdf - 1] : pdf < 327 ? String(pdf - 12) : pdf <= 328 ? "ERG-" + ["i","ii"][pdf - 327] : "ERG-" + (pdf - 328);
+const pagesTxt = ps => { // separate pages stay separate ("21, 31"); only consecutive pages become a range ("29–31")
+  const a = [...new Set(ps || [])].sort((x, y) => x - y), runs = [];
+  a.forEach(p => { const r = runs[runs.length - 1]; if (r && p === r[1] + 1) r[1] = p; else runs.push([p, p]); });
+  return runs.map(([x, y]) => x === y ? label(x) : label(x) + "–" + label(y)).join(", ");
+};
+const srcLink = ps => ps && ps.length ? `<a class="src" href="#halaman-${Math.min(...ps)}" title="Lihat halaman di buku asli">buku asli hal. ${esc(pagesTxt(ps))}</a>` : "";
+
+/* ---------- data ---------- */
+const SECS = G.sections, SEC = new Map(SECS.map(s => [s.id, s]));
+const TASKS = []; SECS.forEach(s => (s.tasks || []).forEach(t => TASKS.push({ ...t, sec: s.id })));
+const TASK = new Map(TASKS.map(t => [t.id, t]));
+const LIGHTS = G.lights || [], LIGHT = new Map(LIGHTS.map(l => [l.id, l]));
+const TERMS = G.glossary || [];
+const TIPGROUPS = (G.tips && G.tips.groups) || [];
+const TIPS = TIPGROUPS.flatMap(g => g.tips.map((t, i) => ({ ...t, g, key: g.id + "-" + i })));
+const ICON = id => G.icons && G.icons[id] ? G.icons[id] : "";
+const LVNAME = { peringatan: "Peringatan", perhatian: "Perhatian", lingkungan: "Lingkungan", baca: "Baca", info: "Info" };
+const UNAME = { darurat: "Perlu tindakan segera", periksa: "Perlu diperiksa", info: "Informasi" };
+const USHORT = { darurat: "Segera", periksa: "Periksa", info: "Info" };
+const pageSec = new Map(); SECS.forEach(s => (s.pages || []).forEach(p => { if (!pageSec.has(p)) pageSec.set(p, s.id); }));
+
+/* ---------- Tipe A / B ---------- */
+let tipe = store.get("cq-tipe") || "";
+function setTipe(v) { tipe = v; store.set("cq-tipe", v); route(); }
+const showV = v => !v || !tipe || v === tipe;
+const vBadge = v => v ? `<span class="badge ${v}">Tipe ${v}</span>` : "";
+function vPicker(compact) {
+  const A = G.variantPics.A, B = G.variantPics.B;
+  if (compact && tipe) return `<div class="vbar"><span class="mute">Ditampilkan untuk:</span>${["A","B",""].map(v => `<button data-tipe="${v}" class="${tipe === v ? "on" : ""}">${v ? "Tipe " + v : "Semua tipe"}</button>`).join("")}</div>`;
+  return `<div class="vpick"><b>Mobil Anda tipe apa?</b><div class="mute" style="font-size:15px">Beberapa bagian berbeda antara Tipe A dan Tipe B. Pilih instrument cluster yang sama dengan mobil Anda.</div>
+  <div class="opts">${[["A", A], ["B", B]].map(([v, f]) => `<button data-tipe="${v}" class="${tipe === v ? "on" : ""}"><img src="figs/${f}.webp" alt="Instrument cluster Tipe ${v}" loading="lazy">Tipe ${v}</button>`).join("")}</div>
+  ${tipe ? `<div class="vbar" style="margin-bottom:0"><button data-tipe="">Tampilkan keduanya</button></div>` : ""}</div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-tipe]"); if (b) setTipe(b.dataset.tipe); });
+
+/* ---------- glossary tooltips ---------- */
+const termRe = TERMS.length ? new RegExp("(^|[^\\p{L}\\p{N}])(" + [...TERMS].sort((a, b) => b.term.length - a.term.length).map(t => esc(t.term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?=$|[^\\p{L}\\p{N}])", "giu") : null;
+const TERMIDX = new Map(TERMS.map((t, i) => [norm(t.term), i]));
+let termSeen = new Set();
+function T(s) { // escape + wrap the first use of each glossary term on this view
+  let h = esc(s);
+  if (!termRe) return h;
+  return h.replace(termRe, (m, pre, w) => {
+    const k = norm(w); const i = TERMIDX.get(k);
+    if (i === undefined || termSeen.has(k)) return m;
+    termSeen.add(k);
+    return `${pre}<button class="term" data-term="${i}">${w}</button>`;
+  });
+}
+let pop = null;
+document.addEventListener("click", e => {
+  const b = e.target.closest(".term");
+  if (pop && !e.target.closest(".pop")) { pop.remove(); pop = null; }
+  if (!b) return;
+  const t = TERMS[+b.dataset.term];
+  pop = document.createElement("div"); pop.className = "pop";
+  pop.innerHTML = `<b>${esc(t.term)}</b>${esc(t.def)}${t.sec ? ` <a href="#bagian-${esc(t.sec)}">Selengkapnya</a>` : ""}`;
+  document.body.appendChild(pop);
+  const r = b.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(innerWidth - pw - 8, r.left)) + "px";
+  pop.style.top = (r.bottom + ph + 12 < innerHeight ? r.bottom + 8 : Math.max(8, r.top - ph - 8)) + "px";
+});
+addEventListener("scroll", () => { if (pop) { pop.remove(); pop = null; } }, { passive: true });
+
+/* ---------- block rendering ---------- */
+function blocks(bl) {
+  return bl.map(b => {
+    if (b.t === "p") return /:\s*$/.test(b.text) && b.text.length < 90 ? `<p class="lead-in">${T(b.text)}</p>` : `<p>${T(b.text)}</p>`;
+    if (b.t === "h") return `<h4>${T(b.text)}</h4>`;
+    if (b.t === "list") return `<ul>${b.items.map(i => `<li>${T(i)}</li>`).join("")}</ul>`;
+    if (b.t === "steps") return `<ol class="steps">${b.items.map(i => `<li>${T(i)}</li>`).join("")}</ol>`;
+    if (b.t === "fig") return fig(b.id, b.caption);
+    if (b.t === "table") return `<div class="scroll"><table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${T(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if (b.t === "note") return `<aside class="note ${esc(b.level)}"><b>${esc(LVNAME[b.level] || "Catatan")}</b>${T(b.text)}${b.items ? `<ul>${b.items.map(i => `<li>${T(i)}</li>`).join("")}</ul>` : ""}</aside>`;
+    return "";
+  }).join("");
+}
+const fig = (id, cap) => `<figure><img loading="lazy" src="figs/${esc(id)}.webp" alt="${esc(cap || "")}">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
+function taskHTML(t, open, checkable) {
+  return `<details class="task" id="t-${esc(t.id)}" ${open ? "open" : ""}><summary>${esc(t.title)} ${vBadge(t.variant)}</summary><div class="tb">
+    ${t.context ? `<p class="mute" style="margin:0 0 6px">${T(t.context)}</p>` : ""}
+    <ol class="steps${checkable ? " check" : ""}">${t.steps.map(s => `<li>${T(s)}</li>`).join("")}</ol>
+    ${(t.figs || []).map(f => fig(f, "")).join("")}
+    <div class="srcline">${srcLink(t.pages)} · <a href="#cara-${esc(t.id)}">buka sebagai panduan langkah</a></div></div></details>`;
+}
+function safetyHTML(list) {
+  const order = ["peringatan", "perhatian", "baca", "lingkungan"];
+  return `<div class="safety">${[...list].sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level)).map(x =>
+    `<div class="sf"><span class="lv ${esc(x.level)}">${esc(LVNAME[x.level])}</span><div>${T(x.text)} <a class="mute" style="font-size:13px" href="#halaman-${x.pages[0]}">hal. ${esc(pagesTxt(x.pages))}</a></div></div>`).join("")}</div>`;
+}
+
+/* ---------- views ---------- */
+const chapterOf = id => G.chapters.find(c => c.secs.includes(id));
+function viewHome() {
+  const common = TASKS.filter(t => t.common && showV(t.variant)).slice(0, 10);
+  const sample = LIGHTS.filter(l => l.urgency !== "info").slice(0, 5);
+  return `<section class="band heroband"><div class="wrap hero">
+    <div><h1>Ada yang bisa dibantu dengan mobil Anda?</h1>
+      <p class="lead">Buku panduan pemilik Chery Q, ditulis ulang supaya cepat dicari dan mudah dipahami. Bukan terbitan resmi Chery.</p>
+      <form class="bigsearch" id="hsf"><input id="hq" type="search" placeholder="Cari: tekanan ban, cara isi daya, lampu merah…" aria-label="Cari di panduan"></form>
+      <div class="chips">${G.quick.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+      <div class="paintrow"><span>Warna mobil Anda:</span>${PAINTS.filter(p => p.id !== "std").map(p => paintBtn(p)).join("")}</div>
+    </div>
+    <div class="car" id="car"></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap tiles">
+    <a class="tile" href="#lampu"><h3>Lampu peringatan menyala?</h3><p>Cari lampunya dari gambar, lalu lihat artinya dan apa yang perlu dilakukan.</p><div class="ic">${sample.map(l => `<img src="${ICON(l.icon)}" alt="">`).join("")}</div></a>
+    <a class="tile red" href="#darurat"><h3>Darurat</h3><p>${esc((G.emergency || []).map(id => (SEC.get(id) || {}).plainTitle).filter(Boolean).join(", ") || "Langkah saat keadaan darurat.")}</p></a>
+    <a class="tile" href="#cara"><h3>Cara melakukan…</h3><p>${TASKS.length} panduan langkah demi langkah, dari mengisi daya sampai mengganti sekering.</p></a>
+    <a class="tile" href="#istilah"><h3>Kamus istilah</h3><p>${G.glossary.length} istilah teknis dan nama fitur, dijelaskan dengan kata sederhana.</p></a>
+  </div></section>
+  ${common.length ? `<section class="band" style="padding-top:0"><div class="wrap"><h2>Paling sering dibutuhkan</h2><div class="list">${common.map(t => `<a class="li" href="#cara-${esc(t.id)}">${esc(t.title)} <small>${esc((SEC.get(t.sec) || {}).plainTitle || "")}</small></a>`).join("")}</div></div></section>` : ""}
+  <section class="band" style="padding-top:0"><div class="wrap"><h2>Semua topik</h2>${chapGrid()}</div></section>
+  ${footer()}`;
+}
+function chapGrid() {
+  return `<div class="chap">${G.chapters.map(c => `<a href="#topik-${esc(c.id)}"><b>${esc(c.plain)}</b><small>${esc(c.title)} · ${c.secs.length} bagian</small></a>`).join("")}</div>`;
+}
+function footer() {
+  return `<footer class="band foot"><div class="wrap"><p>${esc(G.meta.disclaimer)}</p><p>Sumber: Buku Panduan Pemilik, nomor versi ${esc(G.meta.version)}. ${SCANS ? `<a href="#halaman-1">Buka buku asli</a>` : ""}</p></div></footer>`;
+}
+/* ---------- 3D car: three.js and car3d.js load only when the 3D tab is shown ---------- */
+const PARTS3D = [
+  { id: "fl", label: "Pintu depan kiri", sec: "4-4" }, { id: "fr", label: "Pintu depan kanan", sec: "4-4" },
+  { id: "rl", label: "Pintu belakang kiri", sec: "4-4" }, { id: "rr", label: "Pintu belakang kanan", sec: "4-4" },
+  { id: "tail", label: "Back door (bagasi)", sec: "4-12" }, { id: "hood", label: "Kap depan", sec: "4-11" },
+  { id: "port", label: "Tutup port pengisian", sec: "2-2" }];
+let car3dP = null, car3dFail = false, car3dSel = "";
+const has3D = () => !!(window.CAR3D && window.CAR3D.ok);
+function load3D() {
+  if (car3dP) return car3dP;
+  const add = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  car3dP = (window.THREE ? Promise.resolve() : add("https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"))
+    .then(() => window.CAR3D ? 0 : add("car3d.js"))
+    .then(() => { if (!has3D()) throw new Error("3D tidak tersedia"); CAR3D.setPaint(paintHex()); CAR3D.onPick = id => { car3dSel = id; parts3dUI(); }; });
+  return car3dP;
+}
+function draw3D(el, tabs) {
+  el.innerHTML = `${tabs}<div class="stage s3d" id="s3d">${has3D() ? "" : `<p class="s3dmsg">Memuat model 3D…</p>`}<span class="s3dhint">Geser untuk memutar, ketuk untuk membuka</span></div>
+    <div class="legend parts3d" id="parts3d"></div><div class="carinfo" id="info3d"></div>
+    <p class="s3dnote">Model 3D sederhana untuk mengenal bagian mobil, bukan gambar resmi Chery.</p>`;
+  parts3dUI();
+  load3D().then(() => { const st = $("#s3d"); if (!st) return; const m = st.querySelector(".s3dmsg"); if (m) m.remove(); CAR3D.mount(st); parts3dUI(); })
+    .catch(() => {
+      car3dFail = true;
+      if (carIdx === 0 && $("#s3d")) { carIdx = 1; drawCar(); const ci = $("#car .carinfo"); if (ci) ci.innerHTML = `<span class="mute">Model 3D tidak bisa dimuat di perangkat ini. Gunakan gambar ini.</span>`; }
+    });
+}
+function parts3dUI() {
+  const box = $("#parts3d"); if (!box) return;
+  const ok = has3D(), open = id => ok && CAR3D.isOpen(id), any = PARTS3D.some(p => open(p.id));
+  box.innerHTML = PARTS3D.map(p => `<button type="button" data-part3="${p.id}" aria-pressed="${open(p.id)}" class="${car3dSel === p.id ? "sel" : ""}"${ok ? "" : " disabled"}>${esc(p.label)}</button>`).join("")
+    + `<button type="button" data-part3="all" class="all"${ok ? "" : " disabled"}>${any ? "Tutup semua" : "Buka semua"}</button>`;
+  const info = $("#info3d"); if (!info) return;
+  const p = PARTS3D.find(x => x.id === car3dSel), s = p && SEC.get(p.sec);
+  info.innerHTML = p && s ? `<b>${esc(p.label)}</b><a class="btn" style="height:40px" href="#bagian-${esc(s.id)}">Buka: ${esc(s.plainTitle)}</a>`
+    : `<span class="mute">Pilih bagian di atas, atau ketuk langsung pada mobil.</span>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-part3]"); if (!b || !has3D()) return;
+  const id = b.dataset.part3;
+  if (id === "all") { CAR3D.setAll(!PARTS3D.some(p => CAR3D.isOpen(p.id))); car3dSel = ""; }
+  else { CAR3D.toggle(id); car3dSel = id; }
+  parts3dUI();
+  const nb = [...document.querySelectorAll("[data-part3]")].find(x => x.dataset.part3 === id); if (nb) nb.focus({ preventScroll: true });
+});
+
+let carIdx = 0, carSpot = -1;
+function drawCar() {
+  const el = $("#car"); if (!el) return;
+  const views = [{ name: "3D", three: true }, ...G.car];
+  if (car3dFail && carIdx === 0) carIdx = 1;
+  if (carIdx >= views.length) carIdx = 0;
+  const v = views[carIdx];
+  const tabs = `<div class="cartabs">${views.map((x, i) => i === 0 && car3dFail ? "" : `<button data-car="${i}" class="${i === carIdx ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div>`;
+  if (v.three) { draw3D(el, tabs); return; }
+  const s = carSpot >= 0 ? v.spots[carSpot] : null;
+  el.innerHTML = `${tabs}
+    <div class="stage"><img src="figs/${esc(v.img)}" alt="Gambar ${esc(v.name)} dengan titik yang bisa disentuh">${v.spots.map((p, i) => `<button class="hs${i === carSpot ? " on" : ""}${carSpot < 0 && i === 0 ? " pulse" : ""}" style="left:${p.x}%;top:${p.y}%" data-spot="${i}" aria-label="${esc(p.label)}">${p.n}</button>`).join("")}</div>
+    <div class="legend">${v.spots.map((p, i) => `<button data-spot="${i}" class="${i === carSpot ? "on" : ""}"><i>${p.n}</i>${esc(p.label)}</button>`).join("")}</div>
+    <div class="carinfo">${s ? `<b>${esc(s.label)}</b>${s.sec && SEC.get(s.sec) ? `<a class="btn" style="height:40px" href="#bagian-${esc(s.sec)}${s.topic != null ? "--" + s.topic : ""}">Buka: ${esc(SEC.get(s.sec).plainTitle)}</a>` : `<span class="mute">Tidak ada penjelasan khusus di buku panduan.</span>`}` : `<span class="mute">Sentuh angka pada gambar atau nama bagian untuk membuka penjelasannya.</span>`}</div>`;
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-car]"); if (c) { carIdx = +c.dataset.car; carSpot = -1; drawCar(); }
+  const s = e.target.closest("[data-spot]"); if (s) { carSpot = +s.dataset.spot; drawCar(); }
+  const q = e.target.closest(".chip[data-q]"); if (q) { const i = $("#q"); i.value = q.dataset.q; i.focus(); runSearch(); }
+});
+
+function viewTopics(cid) {
+  const chs = cid ? G.chapters.filter(c => c.id === cid) : G.chapters;
+  return `<section class="band"><div class="read">
+    <div class="crumb"><a href="#">Beranda</a>${cid ? ` › <a href="#topik">Semua topik</a>` : ""}</div>
+    <h1>${cid && chs[0] ? esc(chs[0].plain) : "Semua topik"}</h1>
+    ${cid ? "" : `<p class="mute" style="margin:8px 0 0">Lihat juga: <a href="#mulai">Mulai di sini</a> · <a href="#kuis">Kuis</a> · <a href="#tips">Tips</a> · <a href="#istilah">Kamus istilah</a></p>`}
+    ${chs.map(c => `<div class="block"><h2>${esc(c.plain)} <span class="mute" style="font-size:15px;font-weight:600">${esc(c.title)}</span></h2>
+      ${c.secs.map(id => SEC.get(id)).filter(Boolean).map(s => `<a class="li" href="#bagian-${esc(s.id)}"><span><b>${esc(s.plainTitle)}</b><br><small style="margin:0;color:var(--mute);white-space:normal">${esc(s.intro)}</small></span></a>`).join("")}</div>`).join("")}
+  </div></section>${footer()}`;
+}
+
+function viewSection(id, ti) {
+  const s = SEC.get(id); if (!s) return notFound();
+  const ch = chapterOf(id);
+  const all = [...G.chapters.flatMap(c => c.secs)].filter(x => SEC.has(x));
+  const k = all.indexOf(id), prev = SEC.get(all[k - 1]), next = SEC.get(all[k + 1]);
+  const hasV = (s.topics || []).some(t => t.variant) || (s.tasks || []).some(t => t.variant);
+  const tasks = (s.tasks || []).filter(t => showV(t.variant));
+  const topics = (s.topics || []).map((t, i) => ({ ...t, i })).filter(t => showV(t.variant));
+  return `<section class="band"><div class="read">
+    <div class="crumb"><a href="#">Beranda</a> › ${ch ? `<a href="#topik-${esc(ch.id)}">${esc(ch.plain)}</a>` : ""}</div>
+    <div class="sechead"><h1>${esc(s.plainTitle)}</h1><div class="orig">${esc(s.title)} · ${srcLink(s.pages)}</div></div>
+    <p class="intro">${T(s.intro)}</p>
+    ${hasV ? vPicker(!!tipe) : ""}
+    <div class="keys"><h3>Yang paling penting</h3><ul>${(s.summary || []).map(x => `<li>${T(x)}</li>`).join("")}</ul></div>
+    ${tasks.length ? `<div class="block"><h2>Cara melakukannya</h2>${tasks.map((t, i) => taskHTML(t, tasks.length === 1, false)).join("")}</div>` : ""}
+    ${(s.safety || []).length ? `<div class="block"><h2>Keselamatan <span class="mute" style="font-size:15px;font-weight:600">${s.safety.length} catatan</span></h2>${safetyHTML(s.safety)}</div>` : ""}
+    <div class="block"><h2>Penjelasan lengkap</h2>
+      ${topics.map(t => `<div class="topic" id="topic-${t.i}"><h3>${esc(t.title)} ${vBadge(t.variant)} ${srcLink(t.pages)}</h3>${blocks(t.blocks)}</div>`).join("")}
+    </div>
+    <nav class="pager">${prev ? `<a href="#bagian-${esc(prev.id)}"><small>Sebelumnya</small>${esc(prev.plainTitle)}</a>` : "<span></span>"}${next ? `<a style="text-align:right" href="#bagian-${esc(next.id)}"><small>Berikutnya</small>${esc(next.plainTitle)}</a>` : ""}</nav>
+  </div></section>${footer()}`;
+}
+
+function tipLink(t) {
+  if (!t.href) return "";
+  const m = t.href.match(/^#cara-(.+)$/), s = t.href.match(/^#bagian-(.+)$/);
+  const lbl = m && TASK.get(m[1]) ? "Langkah lengkap: " + TASK.get(m[1]).title : s && SEC.get(s[1]) ? "Penjelasan: " + SEC.get(s[1]).plainTitle : "Selengkapnya";
+  return `<p class="srcline"><a href="${esc(t.href)}">${esc(lbl)}</a>${t.pages && t.pages.length ? " · " + srcLink(t.pages) : ""}</p>`;
+}
+const tipCard = t => `<div class="tip${t.g.source === "umum" ? " umum" : ""}" id="tip-${esc(t.key)}"><h3>${esc(t.title)}</h3><p>${T(t.text)}</p>${tipLink(t)}</div>`;
+function viewTips() {
+  return `<section class="band"><div class="read" style="max-width:980px">
+    <div class="crumb"><a href="#">Beranda</a></div>
+    <h1>Tips</h1>
+    <p class="intro">${esc((G.tips && G.tips.intro) || "")} Tips Chery Q di bawah diringkas dari buku panduan; ketuk tautannya untuk langkah lengkap. Sudah hafal? <a href="#kuis">Coba kuisnya</a>.</p>
+    ${TIPGROUPS.map(g => `<div class="block"><h2>${esc(g.title)}</h2>${g.note ? `<p class="tipnote">${esc(g.note)}</p>` : ""}
+      <div class="tiplist">${TIPS.filter(t => t.g === g).map(tipCard).join("")}</div></div>`).join("")}
+  </div></section>${footer()}`;
+}
+function viewHowto() {
+  const by = G.chapters.map(c => ({ c, ts: TASKS.filter(t => c.secs.includes(t.sec) && showV(t.variant)) })).filter(x => x.ts.length);
+  const common = TASKS.filter(t => t.common && showV(t.variant));
+  return `<section class="band"><div class="read">
+    <div class="crumb"><a href="#">Beranda</a></div>
+    <h1>Cara melakukan…</h1>
+    <p class="intro">Panduan langkah demi langkah dari buku panduan. Sentuh sebuah langkah untuk menandai bahwa sudah selesai.</p>
+    ${common.length ? `<div class="block"><h2>Paling sering dibutuhkan</h2>${common.map(t => `<a class="li" href="#cara-${esc(t.id)}">${esc(t.title)} ${vBadge(t.variant)}<small>${esc(SEC.get(t.sec).plainTitle)}</small></a>`).join("")}</div>` : ""}
+    ${by.map(x => `<div class="block"><h2>${esc(x.c.plain)}</h2>${x.ts.map(t => `<a class="li" href="#cara-${esc(t.id)}">${esc(t.title)} ${vBadge(t.variant)}<small>${esc(SEC.get(t.sec).plainTitle)}</small></a>`).join("")}</div>`).join("")}
+  </div></section>${footer()}`;
+}
+function viewTask(id) {
+  const t = TASK.get(id); if (!t) return notFound();
+  const s = SEC.get(t.sec);
+  const rel = (s.safety || []).filter(x => x.pages.some(p => t.pages.includes(p)) && (x.level === "peringatan" || x.level === "perhatian"));
+  return `<section class="band"><div class="read">
+    <div class="crumb"><a href="#cara">Cara</a> › <a href="#bagian-${esc(s.id)}">${esc(s.plainTitle)}</a></div>
+    <h1>${esc(t.title)}</h1>
+    <div class="orig mute" style="margin-top:8px">${vBadge(t.variant)} ${srcLink(t.pages)}</div>
+    ${t.context ? `<p class="intro">${T(t.context)}</p>` : ""}
+    <ol class="steps check" style="font-size:18px">${t.steps.map(x => `<li>${T(x)}</li>`).join("")}</ol>
+    ${(t.figs || []).map(f => fig(f, "")).join("")}
+    ${rel.length ? `<div class="block"><h2>Perhatikan juga</h2>${safetyHTML(rel)}</div>` : ""}
+    <p style="margin-top:28px"><a href="#bagian-${esc(s.id)}">Penjelasan lengkap: ${esc(s.plainTitle)} →</a></p>
+    ${starterNext(t.id)}
+  </div></section>${footer()}`;
+}
+document.addEventListener("click", e => { const li = e.target.closest("ol.steps.check>li"); if (li && !e.target.closest("a,button")) li.classList.toggle("done"); });
+
+let lColor = "";
+const GORDER = ["Baterai & pengisian", "Rem", "Keselamatan", "Mengemudi & mode", "Bantuan mengemudi", "Lampu", "Pintu & lainnya"];
+function groups(list) {
+  const m = new Map(); list.forEach(l => { const g = l.group || "Lainnya"; if (!m.has(g)) m.set(g, []); m.get(g).push(l); });
+  return [...m].sort((a, b) => (GORDER.indexOf(a[0]) + 99) % 99 - (GORDER.indexOf(b[0]) + 99) % 99);
+}
+function viewLights(openId) {
+  const list = LIGHTS.filter(l => showV(l.variant) && (!lColor || l.color === lColor));
+  const colors = [["", "Semua"], ["merah", "Merah"], ["kuning", "Kuning/oranye"], ["hijau", "Hijau"], ["biru", "Biru"], ["putih", "Putih/abu"]];
+  const hasV = LIGHTS.some(l => l.variant);
+  setTimeout(() => { if (openId) openLight(openId); }, 0);
+  return `<section class="band"><div class="wrap">
+    <div class="crumb"><a href="#">Beranda</a></div>
+    <h1>Lampu peringatan</h1>
+    <p class="intro" style="max-width:62ch">Cari lampu yang menyala di instrument cluster Anda. Pilih warnanya untuk mempersempit pilihan, lalu sentuh ikonnya untuk melihat arti dan tindakannya menurut buku panduan. Warna saja tidak cukup: beberapa lampu merah hanya memberi tahu, misalnya pintu terbuka.</p>
+    <p class="mute" style="margin:-6px 0 16px">Sudah hafal ikonnya? <a href="#kuis">Uji diri dengan kuis lampu</a>.</p>
+    ${hasV ? `<div class="read" style="margin:0">${vPicker(!!tipe)}</div>` : ""}
+    <div class="lfilter">${colors.map(([c, n]) => `<button data-lc="${c}" class="${lColor === c ? "on" : ""}">${c ? `<span class="dot ${c}"></span>` : ""}${n}</button>`).join("")}</div>
+    ${groups(list).map(([g, ls]) => `<h2 style="margin:28px 0 0;font-size:19px">${esc(g)} <span class="mute" style="font-size:14px;font-weight:600">${ls.length}</span></h2><div class="lgrid">${ls.map(l => `<a class="lt" href="#lampu-${esc(l.id)}"><span class="ib"><img src="${ICON(l.icon)}" alt=""></span><span>${esc(l.name)}</span>${vBadge(tipe ? null : l.variant)}<span class="u ${esc(l.urgency)}" title="${esc(UNAME[l.urgency])}">${esc(USHORT[l.urgency])}</span></a>`).join("")}</div>`).join("") || `<p class="mute">Tidak ada lampu dengan warna ini.</p>`}
+  </div></section>${footer()}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-lc]"); if (b) { lColor = b.dataset.lc; render(); } });
+function openLight(id) {
+  const l = LIGHT.get(id); if (!l) return;
+  const s = l.sec && SEC.get(l.sec);
+  openSheet(`<button class="x" data-close aria-label="Tutup">×</button>
+    <div class="lhead"><div class="ib"><img src="${ICON(l.icon)}" alt=""></div><div><h2>${esc(l.name)}</h2><div style="margin-top:6px"><span class="u ${esc(l.urgency)}" style="font-size:13px;padding:3px 10px;border-radius:999px;font-weight:700">${esc(UNAME[l.urgency])}</span> ${vBadge(l.variant)}</div></div></div>
+    <div class="kv"><h3>Artinya</h3><p>${T(l.means)}</p><h3>Yang perlu dilakukan</h3><p>${T(l.todo)}</p></div>
+    <p class="srcline" style="margin-top:18px">${s ? `<a href="#bagian-${esc(s.id)}">Baca: ${esc(s.plainTitle)}</a> · ` : ""}${srcLink(l.pages)}</p>`, "#lampu");
+}
+
+function viewEmergency() {
+  const ids = G.emergency || [];
+  const secs = ids.map(id => SEC.get(id)).filter(Boolean);
+  const red = LIGHTS.filter(l => l.urgency === "darurat" && showV(l.variant));
+  return `<section class="band"><div class="read">
+    <div class="crumb"><a href="#">Beranda</a></div>
+    <h1>Darurat</h1>
+    <p class="intro">Langkah-langkah untuk keadaan darurat, diambil dari buku panduan. Buka penjelasan lengkap tiap bagian untuk semua peringatannya.</p>
+    ${secs.map(s => `<div class="block"><h2>${esc(s.plainTitle)}</h2>${(s.tasks || []).filter(t => showV(t.variant)).map(t => taskHTML(t, false, true)).join("") || `<p>${T(s.intro)}</p>`}<p class="srcline"><a href="#bagian-${esc(s.id)}">Penjelasan lengkap →</a></p></div>`).join("")}
+    ${red.length ? `<div class="block"><h2>Lampu merah yang perlu tindakan segera</h2><div class="lgrid">${red.map(l => `<a class="lt" href="#lampu-${esc(l.id)}"><span class="ib"><img src="${ICON(l.icon)}" alt=""></span><span>${esc(l.name)}</span></a>`).join("")}</div></div>` : ""}
+  </div></section>${footer()}`;
+}
+
+function viewGlossary() {
+  const sorted = [...TERMS].map((t, i) => ({ ...t, i })).sort((a, b) => a.term.localeCompare(b.term, "id"));
+  const letters = [...new Set(sorted.map(t => t.term[0].toUpperCase()))];
+  termSeen = new Set(TERMS.map(t => norm(t.term))); // no tooltips inside the glossary itself
+  return `<section class="band"><div class="read">
+    <div class="crumb"><a href="#">Beranda</a></div>
+    <h1>Istilah</h1><p class="intro">Arti singkatan dan nama fitur yang dipakai di mobil dan di buku panduan.</p>
+    <div class="letters">${letters.map(L => `<a href="#istilah" data-letter="${esc(L)}">${esc(L)}</a>`).join("")}</div>
+    <div class="gl">${sorted.map(t => `<div class="gi" data-l="${esc(t.term[0].toUpperCase())}"><b>${esc(t.term)}</b><p>${esc(t.def)}</p>${t.sec ? `<a style="font-size:14px" href="#bagian-${esc(t.sec)}">${esc((SEC.get(t.sec) || {}).plainTitle || "")}</a>` : ""}</div>`).join("")}</div>
+  </div></section>${footer()}`;
+}
+document.addEventListener("click", e => { const a = e.target.closest("[data-letter]"); if (a) { e.preventDefault(); const el = document.querySelector(`.gi[data-l="${a.dataset.letter}"]`); if (el) el.scrollIntoView({ block: "start" }); } });
+
+const SCANS = !!window.MANUAL; // the original page images and text are left out of the public copy
+function viewPage(pdf) {
+  pdf = Math.max(1, Math.min(G.meta.pages, pdf));
+  const sid = pageSec.get(pdf), s = sid && SEC.get(sid);
+  return `<section class="band"><div class="pgview">
+    <div class="crumb"><a href="#">Beranda</a> › Buku asli</div>
+    <div class="pgnav"><a class="btn ghost" href="#halaman-${pdf - 1}" ${pdf <= 1 ? 'style="visibility:hidden"' : ""}>‹ Sebelumnya</a>
+      <b>Halaman ${esc(label(pdf))}</b>
+      <a class="btn ghost" href="#halaman-${pdf + 1}" ${pdf >= G.meta.pages ? 'style="visibility:hidden"' : ""}>Berikutnya ›</a></div>
+    ${s ? `<p class="srcline" style="text-align:center">Versi mudah dibaca: <a href="#bagian-${esc(s.id)}">${esc(s.plainTitle)}</a></p>` : ""}
+    ${SCANS ? `<div class="pgimg"><p class="mute" id="pgload" style="padding:40px;text-align:center">Memuat halaman…</p><img id="pgimg" data-pdf="${pdf}" alt="Halaman ${esc(label(pdf))} buku panduan asli" hidden></div>`
+      : `<div class="read" style="text-align:center"><p>Gambar halaman buku asli tidak disertakan di situs ini. Buka Buku Panduan Pemilik Chery Q Anda di halaman <b>${esc(label(pdf))}</b>.</p><p class="mute">Buku panduan biasanya ada di dalam mobil, atau tanyakan ke dealer resmi Chery.</p></div>`}
+  </div></section>${footer()}`;
+}
+document.addEventListener("keydown", e => {
+  const m = location.hash.match(/^#halaman-(\d+)$/);
+  if (!m || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === "ArrowRight") location.hash = "halaman-" + Math.min(G.meta.pages, +m[1] + 1);
+  if (e.key === "ArrowLeft") location.hash = "halaman-" + Math.max(1, +m[1] - 1);
+});
+const chunkCache = new Map();
+async function pageSrc(pdf) {
+  const c = Math.floor((pdf - 1) / 10), key = "p" + String(pdf).padStart(3, "0");
+  try {
+    if (!chunkCache.has(c)) chunkCache.set(c, fetch(`pages/c${String(c).padStart(2, "0")}.json`).then(r => { if (!r.ok) throw new Error("no chunk"); return r.json(); }));
+    const j = await chunkCache.get(c);
+    if (typeof j[key] === "string" && j[key].startsWith("data:image/webp;base64,")) return j[key];
+  } catch (_) { chunkCache.delete(c); }
+  return `pages/${key}.webp`;
+}
+async function showPage() {
+  const img = document.getElementById("pgimg"); if (!img) return;
+  const pdf = +img.dataset.pdf, src = await pageSrc(pdf);
+  if (img !== document.getElementById("pgimg")) return;
+  img.onload = () => { img.hidden = false; const l = document.getElementById("pgload"); if (l) l.remove(); };
+  img.onerror = () => { const l = document.getElementById("pgload"); if (l) l.textContent = "Halaman tidak dapat dimuat."; };
+  img.src = src;
+}
+const notFound = () => `<section class="band"><div class="read"><h1>Halaman tidak ditemukan</h1><p><a href="#">Kembali ke beranda</a></p></div></section>`;
+
+/* ---------- sheet ---------- */
+let sheetBack = null;
+function openSheet(html, back) {
+  sheetBack = back; $("#sheetin").innerHTML = html; $("#sheet").hidden = false;
+  const x = $("#sheetin .x"); if (x) x.focus();
+}
+function closeSheet() { $("#sheet").hidden = true; if (sheetBack && location.hash !== sheetBack) { history.replaceState(null, "", sheetBack); } sheetBack = null; }
+$("#sheet").addEventListener("click", e => { if (e.target.id === "sheet" || e.target.closest("[data-close]")) closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+
+/* ---------- search ---------- */
+const STOP = new Set("dan yang di ke dari untuk dengan pada atau ini itu cara bagaimana apa kenapa mengapa saya mobil kendaraan the a an of to for how what is do does my in on and or why".split(" "));
+const SYN = G.synonyms || {};
+const tokMatch = (pt, qt) => pt === qt || (qt.length >= 4 ? pt.startsWith(qt) : pt === qt + "nya");
+function ed1(a, b) { if (a === b) return true; const la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false; let i = 0, j = 0, d = 0; while (i < la && j < lb) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } } return d + (la - i) + (lb - j) <= 1; }
+const DOCS = [];
+function addDoc(type, title, text, href, extra) { DOCS.push({ type, title, href, tt: toks(title), tx: toks(text), text, ...extra }); }
+SECS.forEach(s => {
+  addDoc("Bagian", s.plainTitle, [s.title, s.intro, ...(s.summary || [])].join(" "), "#bagian-" + s.id, { sub: s.title, w: 1.3 });
+  (s.topics || []).forEach((t, i) => addDoc("Bagian", t.title, t.blocks.map(b => [b.text, ...(b.items || []), b.caption, ...(b.rows || []).flat()].filter(Boolean).join(" ")).join(" "), `#bagian-${s.id}--${i}`, { sub: s.plainTitle, w: 1, v: t.variant, pages: t.pages, secId: s.id }));
+});
+TASKS.forEach(t => addDoc("Cara", t.title, [t.context || "", ...t.steps].join(" "), "#cara-" + t.id, { sub: SEC.get(t.sec).plainTitle, w: 1.4, v: t.variant, pages: t.pages, secId: t.sec }));
+addDoc("Bagian", "Kuis lampu & baterai", "kuis quiz tebak uji lampu peringatan ikon fakta baterai skor", "#kuis", { sub: "Latihan", w: 1 });
+addDoc("Bagian", "Mulai di sini", "pemilik baru pemula mulai belajar daftar dasar menyalakan mengisi daya", "#mulai", { sub: "Untuk pemilik baru", w: 1 });
+LIGHTS.forEach(l => addDoc("Lampu", l.name, l.means + " " + l.todo + " " + l.color + " " + (l.group || ""), "#lampu-" + l.id, { icon: l.icon, w: 1.3, v: l.variant, pages: l.pages, secId: l.sec }));
+TIPS.forEach(t => addDoc("Tips", t.title, t.text, "#tips--" + t.key, { sub: t.g.source === "umum" ? "Saran umum, bukan dari buku panduan" : "Tips · " + t.g.title, w: 1.1, pages: t.pages }));
+TERMS.forEach(t => addDoc("Istilah", t.term, t.def, t.sec ? "#bagian-" + t.sec : "#istilah", { sub: t.def, w: 1.1 }));
+const VOCAB = new Set(); DOCS.forEach(d => { d.tt.forEach(t => VOCAB.add(t)); d.tx.forEach(t => VOCAB.add(t)); });
+const DF = new Map(); DOCS.forEach(d => new Set([...d.tt, ...d.tx]).forEach(t => DF.set(t, (DF.get(t) || 0) + 1)));
+function parseQ(q) {
+  const terms = toks(q).filter(t => !STOP.has(t));
+  return terms.map(t => {
+    let alts = [[t], ...(SYN[t] || []).map(toks)];
+    if (t.length >= 5 && ![...VOCAB].some(v => tokMatch(v, t))) alts.push(...[...VOCAB].filter(v => ed1(v, t)).slice(0, 4).map(v => [v]));
+    return { t, alts };
+  });
+}
+function hits(tk, g) { let n = 0; for (let i = 0; i < tk.length; i++) for (const a of g.alts) { let ok = true; for (let k = 0; k < a.length; k++) if (!tk[i + k] || !tokMatch(tk[i + k], a[k])) { ok = false; break; } if (ok) { n++; break; } } return n; }
+function search(q, opts = {}) {
+  const groups = parseQ(q); if (!groups.length) return [];
+  const out = [];
+  for (const d of DOCS) {
+    if (d.v && tipe && d.v !== tipe) continue;
+    let score = 0, matched = 0;
+    for (const g of groups) {
+      const ht = hits(d.tt, g), hx = hits(d.tx, g);
+      if (ht || hx) matched++;
+      const idf = Math.log(1 + DOCS.length / (1 + (DF.get(g.alts[0][0]) || 0)));
+      score += (ht * 6 + Math.min(hx, 8)) * idf;
+    }
+    if (!matched) continue;
+    if (!opts.any && matched < groups.length) continue;
+    score *= (d.w || 1) * (matched / groups.length);
+    out.push({ d, score, m: matched / groups.length });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function hl(text, q) {
+  const gs = parseQ(q); let h = esc(text);
+  for (const g of gs) for (const a of g.alts) if (a.length === 1) h = h.replace(new RegExp("(^|[^\\p{L}\\p{N}])(" + a[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\p{L}\\p{N}]*)", "giu"), "$1<mark>$2</mark>");
+  return h;
+}
+function snippet(d, q) {
+  const gs = parseQ(q); const words = d.text.split(/\s+/);
+  let at = words.findIndex(w => gs.some(g => g.alts.some(a => toks(w)[0] && tokMatch(toks(w)[0], a[0]))));
+  if (at < 0) at = 0;
+  const a = Math.max(0, at - 6);
+  return (a ? "… " : "") + words.slice(a, a + 22).join(" ") + (a + 22 < words.length ? " …" : "");
+}
+const sres = $("#sres"), qEl = $("#q");
+let sel = -1, sTimer = 0;
+function runSearch() {
+  const q = qEl.value.trim();
+  if (!q) { sres.hidden = true; return; }
+  const r = search(q); const rr = r.length ? r : search(q, { any: true });
+  const best = {}; rr.forEach(x => { best[x.d.type] = Math.max(best[x.d.type] || 0, x.score); });
+  const order = ["Cara", "Lampu", "Bagian", "Tips", "Istilah"].sort((a, b) => (best[b] || 0) - (best[a] || 0));
+  const NAMES = { Lampu: "Lampu peringatan", Cara: "Cara melakukan", Bagian: "Penjelasan", Tips: "Tips", Istilah: "Istilah" };
+  const lim = { Lampu: 4, Cara: 5, Bagian: 6, Tips: 3, Istilah: 3 };
+  let html = "";
+  for (const ty of order) {
+    const items = rr.filter(x => x.d.type === ty).slice(0, lim[ty]);
+    if (!items.length) continue;
+    html += `<div class="sg">${NAMES[ty]}</div>` + items.map(({ d }) => `<a class="si" href="${d.href}">${d.icon ? `<img src="${ICON(d.icon)}" alt="" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px">` : ""}<span><b>${hl(d.title, q)}${d.v && !tipe ? ` <span class="badge ${d.v}">Tipe ${d.v}</span>` : ""}</b><small>${d.sub && ty !== "Istilah" ? esc(d.sub) + " · " : ""}${hl(snippet(d, q), q)}</small></span></a>`).join("");
+  }
+  const pageHits = window.MANUAL ? pageSearch(q) : [];
+  if (pageHits.length) html += `<div class="sg">Di buku asli</div>` + pageHits.slice(0, 3).map(p => `<a class="si" href="#halaman-${p}"><span><b>Halaman ${esc(label(p))}</b><small>${esc((SEC.get(pageSec.get(p)) || {}).plainTitle || "")}</small></span></a>`).join("");
+  if (!r.length) html = `<div class="sg">Tidak ada hasil yang cocok untuk semua kata. Hasil terdekat:</div>` + html;
+  sres.innerHTML = html; sres.hidden = false; sel = -1;
+}
+let pageToks = null;
+function pageSearch(q) {
+  const gs = parseQ(q); const res = [];
+  if (!pageToks) pageToks = window.MANUAL.pages.map(p => p.w ? toks(p.w) : null);
+  pageToks.forEach((tk, i) => { if (!tk || (i >= 5 && i <= 11) || (i >= 322 && i <= 325)) return; if (gs.every(g => hits(tk, g))) res.push([i + 1, gs.reduce((a, g) => a + hits(tk, g), 0)]); });
+  return res.sort((a, b) => b[1] - a[1]).map(x => x[0]);
+}
+qEl.addEventListener("input", () => { clearTimeout(sTimer); sTimer = setTimeout(runSearch, 120); });
+qEl.addEventListener("focus", () => { if (qEl.value.trim()) runSearch(); });
+qEl.addEventListener("keydown", e => {
+  const items = [...sres.querySelectorAll(".si")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, Math.min(items.length - 1, sel + (e.key === "ArrowDown" ? 1 : -1))); items.forEach((x, i) => x.classList.toggle("sel", i === sel)); items[sel] && items[sel].scrollIntoView({ block: "nearest" }); }
+  else if (e.key === "Enter") { e.preventDefault(); const it = items[Math.max(0, sel)]; if (it) it.click(); }
+  else if (e.key === "Escape") { sres.hidden = true; qEl.blur(); }
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest(".sbox")) sres.hidden = true;
+  const si = e.target.closest(".si"); if (si) { sres.hidden = true; qEl.blur(); }
+});
+document.addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key === "k")) { e.preventDefault(); qEl.focus(); qEl.select(); }
+});
+
+document.addEventListener("submit", e => {
+  if (e.target.id === "hsf") { e.preventDefault(); qEl.value = $("#hq").value; qEl.focus(); runSearch(); }
+});
+
+/* ---------- learning: starter checklist, quiz ---------- */
+const QD = G.quiz || { lights: [], facts: [], starter: [] };
+const readJSON = (k, d) => { try { return JSON.parse(store.get(k)) || d; } catch (_) { return d; } };
+let doneSet = new Set(readJSON("cq-done", []));
+function markDone(id, on = true) {
+  if (!QD.starter.includes(id)) return;
+  if (on) doneSet.add(id); else doneSet.delete(id);
+  store.set("cq-done", JSON.stringify([...doneSet]));
+}
+const starterTasks = () => QD.starter.map(id => TASK.get(id)).filter(t => t && showV(t.variant));
+const CHECK = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+function batt(n, total, txt, aria, fresh) {
+  return `<div class="batt" role="img" aria-label="${esc(aria)}"><div class="cells" style="grid-template-columns:repeat(${total},minmax(0,1fr))">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? "on" : ""}${fresh && i === n - 1 ? " new" : ""}"></i>`).join("")}</div><b>${esc(txt)}</b></div>`;
+}
+function starterBatt() {
+  const ts = starterTasks(), n = ts.filter(t => doneSet.has(t.id)).length;
+  return batt(n, ts.length, `${n}/${ts.length}`, `${n} dari ${ts.length} sudah dipelajari`);
+}
+function viewStarter() {
+  const ts = starterTasks(), n = ts.filter(t => doneSet.has(t.id)).length, next = ts.find(t => !doneSet.has(t.id));
+  return `<section class="band"><div class="read">
+    <div class="crumb"><a href="#">Beranda</a></div>
+    <h1>Mulai di sini</h1>
+    <p class="intro">${ts.length} hal yang sebaiknya dikuasai setiap pemilik Chery Q baru. Ketuk judulnya untuk membuka panduan langkahnya; tandanya muncul otomatis. Ketuk lingkarannya untuk mengubah tanda.</p>
+    ${starterBatt()}
+    <ol class="starter">${ts.map(t => { const d = doneSet.has(t.id); return `<li class="${d ? "done" : ""}"><button class="ck${d ? " on" : ""}" data-done="${esc(t.id)}" aria-pressed="${d}" aria-label="Sudah dipelajari: ${esc(t.title)}"><span>${d ? CHECK : ""}</span></button><a href="#cara-${esc(t.id)}">${esc(t.title)}<small>${esc((SEC.get(t.sec) || {}).plainTitle || "")}</small></a></li>`; }).join("")}</ol>
+    <p class="nextline">${next ? `<a class="btn" href="#cara-${esc(next.id)}">${n ? "Lanjut" : "Mulai"}: ${esc(next.title)}</a>` : `Semua sudah Anda pelajari. <a href="#kuis">Uji ingatan Anda dengan kuis →</a>`}</p>
+  </div></section>${footer()}`;
+}
+function starterNext(id) {
+  const ts = starterTasks(); if (!ts.some(t => t.id === id)) return "";
+  const next = ts.find(t => !doneSet.has(t.id));
+  return `<div class="nextbar">${starterBatt()}<p><a href="#mulai">Mulai di sini</a> · ${next ? `Berikutnya: <a href="#cara-${esc(next.id)}">${esc(next.title)} →</a>` : `Semua sudah dipelajari. <a href="#kuis">Coba kuisnya →</a>`}</p></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-done]"); if (!b) return;
+  const id = b.dataset.done, y = scrollY;
+  markDone(id, !doneSet.has(id)); render(); scrollTo(0, y);
+  const again = [...document.querySelectorAll("[data-done]")].find(x => x.dataset.done === id); if (again) again.focus({ preventScroll: true });
+});
+
+const QN = 10;
+let QZ = null;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const firstSentence = s => ((s || "").match(/^.*?[.?](?=\s|$)/) || [s || ""])[0];
+const quizBest = () => +(store.get("cq-quiz-best") || 0);
+function lightPool() { // one light per name, for the reader's Tipe
+  const by = new Map();
+  QD.lights.map(id => LIGHT.get(id)).filter(l => l && showV(l.variant)).forEach(l => { if (!by.has(l.name)) by.set(l.name, l); });
+  return [...by.values()];
+}
+function newQuiz() {
+  const pool = shuffle(lightPool()), qs = [];
+  const nl = Math.min(6, pool.length), nf = Math.min(QN - nl, QD.facts.length);
+  pool.slice(0, nl).forEach((l, k) => { // wrong options: other lights, same colour first so the choice is real
+    const others = shuffle(pool.filter(x => x.name !== l.name && x.icon !== l.icon)).sort((a, b) => (a.color === l.color ? 0 : 1) - (b.color === l.color ? 0 : 1)).slice(0, 3);
+    const opts = shuffle([l, ...others]);
+    qs.push({ k: k % 2 ? "icon" : "name", id: l.id, opts: opts.map(o => o.id), a: opts.indexOf(l) });
+  });
+  shuffle(QD.facts.map((f, i) => i)).slice(0, nf).forEach(i => { // numeric options keep their order
+    const f = QD.facts[i], order = f.options.every(o => /\d/.test(o)) ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]);
+    qs.push({ k: "fact", f: i, opts: order, a: order.indexOf(f.answer) });
+  });
+  return { qs: shuffle(qs), i: 0, picks: [], best: quizBest() };
+}
+const quizOK = q => q && Array.isArray(q.qs) && q.qs.length && q.qs.every(x => x.k === "fact" ? QD.facts[x.f] : LIGHT.get(x.id) && x.opts.every(o => LIGHT.get(o)));
+const quizScore = q => q.qs.reduce((a, x, i) => a + (q.picks[i] === x.a ? 1 : 0), 0);
+function optBtn(j, inner, it, pick) {
+  const done = pick !== undefined && pick !== null;
+  const cls = !done ? "" : j === it.a ? " ok" : j === pick ? " no" : " dim";
+  return `<button class="opt${cls}" data-opt="${j}"${done ? " disabled" : ""}><kbd>${j + 1}</kbd>${inner}${done && j === it.a ? `<i class="mk" aria-label="jawaban benar">${CHECK}</i>` : ""}</button>`;
+}
+function quizInner(fresh) {
+  const q = QZ, n = q.qs.length, sc = quizScore(q);
+  const lastOk = fresh && q.picks[q.i] === q.qs[q.i].a;
+  const head = `<div class="crumb"><a href="#">Beranda</a></div>
+    <div class="qhead"><h1>Kuis lampu & baterai</h1><span class="mute">${q.i < n ? `Soal ${q.i + 1} dari ${n}` : "Selesai"}</span></div>
+    <p class="mute" style="margin:6px 0 16px">Setiap jawaban benar mengisi baterai. Semua jawaban diambil dari buku panduan.</p>
+    ${batt(sc, n, `${sc}/${n}`, `${sc} jawaban benar dari ${n} soal`, lastOk)}`;
+  if (q.i >= n) return head + quizResult(sc, n);
+  const it = q.qs[q.i], pick = q.picks[q.i], done = pick !== undefined && pick !== null;
+  let prompt, opts, right, more, href, pages, go;
+  if (it.k === "fact") {
+    const f = QD.facts[it.f];
+    prompt = `<p class="qq">${esc(f.q)}</p>`;
+    opts = `<div class="opts">${it.opts.map((o, j) => optBtn(j, `<span>${esc(f.options[o])}</span>`, it, pick)).join("")}</div>`;
+    right = f.options[f.answer]; more = T(f.explain); href = f.href; pages = f.pages; go = /^#cara-/.test(f.href) ? "Baca langkah lengkap" : "Baca penjelasan";
+  } else {
+    const l = LIGHT.get(it.id);
+    if (it.k === "name") {
+      prompt = `<p class="qq">Lampu ini artinya apa?</p><div class="qicon"><img src="${ICON(l.icon)}" alt="Ikon lampu yang ditanyakan"></div>`;
+      opts = `<div class="opts">${it.opts.map((o, j) => optBtn(j, `<span>${esc(LIGHT.get(o).name)}</span>`, it, pick)).join("")}</div>`;
+    } else {
+      prompt = `<p class="qq">Mana ikon untuk lampu <b>${esc(l.name)}</b>?</p>`;
+      opts = `<div class="opts icons">${it.opts.map((o, j) => optBtn(j, `<img src="${ICON(LIGHT.get(o).icon)}" alt="${done ? esc(LIGHT.get(o).name) : "Pilihan " + (j + 1)}">${done ? `<span>${esc(LIGHT.get(o).name)}</span>` : ""}`, it, pick)).join("")}</div>`;
+    }
+    right = l.name; more = T(firstSentence(l.means)); href = "#lampu-" + l.id; pages = l.pages; go = "Lihat arti lampu ini";
+  }
+  const ok = pick === it.a;
+  const fb = done ? `<div class="fb ${ok ? "ok" : "no"}" role="status"><b>${ok ? "Benar." : "Belum tepat."}</b> Jawabannya: <b>${esc(right)}</b>. ${more}
+      <p class="srcline"><a href="${esc(href)}">${go}</a> · ${srcLink(pages)}</p></div>
+    <div class="qnext"><button class="btn" data-qz="next">${q.i + 1 < n ? "Soal berikutnya" : "Lihat hasil"}</button><span class="mute kbdhint">atau tekan Enter</span></div>`
+    : `<p class="mute qhint kbdhint">Pilih jawaban, atau tekan 1–4.</p>`;
+  return head + `<div class="qcard" tabindex="-1">${prompt}${opts}${fb}</div>`;
+}
+function missRow(it) {
+  if (it.k === "fact") { const f = QD.facts[it.f]; return `<a class="li" href="${esc(f.href)}"><span>${esc(f.q)} <b>${esc(f.options[f.answer])}</b></span></a>`; }
+  const l = LIGHT.get(it.id);
+  return `<a class="li mrow" href="#lampu-${esc(l.id)}"><img src="${ICON(l.icon)}" alt=""><span><b>${esc(l.name)}</b><br><small style="margin:0;white-space:normal">${esc(firstSentence(l.means))}</small></span></a>`;
+}
+function quizResult(sc, n) {
+  const q = QZ, prev = q.best || 0;
+  const msg = sc === n ? "Sempurna. Anda benar-benar mengenal mobil Anda." : sc >= n - 2 ? "Bagus sekali, tinggal sedikit lagi." : sc >= n / 2 ? "Lumayan. Pelajari lagi soal yang terlewat di bawah." : "Masih ada yang perlu dipelajari. Mulai dari daftar di bawah.";
+  const missed = q.qs.filter((it, i) => q.picks[i] !== it.a);
+  return `<div class="qres"><p class="qscore">${sc}<span>/${n}</span></p><p class="qmsg">${msg}</p>
+    <p class="mute" style="margin:0">${sc > prev && prev ? `Skor terbaik baru. Sebelumnya ${prev}/${n}.` : prev ? `Skor terbaik Anda: ${Math.max(sc, prev)}/${n}.` : ""}</p>
+    ${missed.length ? `<h2>Yang perlu dipelajari lagi</h2><div>${missed.map(missRow).join("")}</div>` : ""}
+    <div class="qnext"><button class="btn" data-qz="again">Main lagi</button><a href="#lampu">Lampu peringatan</a><a href="#mulai">Mulai di sini</a></div></div>`;
+}
+function viewQuiz(fromElsewhere) {
+  if (!quizOK(QZ) || (fromElsewhere && QZ.i >= QZ.qs.length)) QZ = newQuiz();
+  return `<section class="band"><div class="read" id="quiz">${quizInner()}</div></section>${footer()}`;
+}
+function drawQuiz(fresh) { const el = $("#quiz"); if (!el) return; termSeen = new Set(); el.innerHTML = quizInner(fresh); }
+function quizAct(kind, j) {
+  if (!QZ || !$("#quiz")) return;
+  const it = QZ.qs[QZ.i], answered = QZ.picks[QZ.i] !== undefined && QZ.picks[QZ.i] !== null;
+  if (kind === "pick") {
+    if (!it || answered || !(j >= 0 && j < it.opts.length)) return;
+    QZ.picks[QZ.i] = j; drawQuiz(true);
+    const b = $("#quiz [data-qz=next]"); if (b) b.focus({ preventScroll: true });
+    const nx = $("#quiz .qnext"); if (nx) nx.scrollIntoView({ block: "nearest" });
+  } else if (kind === "next") {
+    if (!it || !answered) return;
+    QZ.i++;
+    if (QZ.i >= QZ.qs.length && quizScore(QZ) > quizBest()) store.set("cq-quiz-best", String(quizScore(QZ)));
+    drawQuiz(); $("#quiz .batt").scrollIntoView({ block: "nearest" });
+    const c = $("#quiz .qcard"); if (c) c.focus({ preventScroll: true });
+  } else if (kind === "again") {
+    QZ = newQuiz(); drawQuiz(); $("#quiz .batt").scrollIntoView({ block: "nearest" });
+  }
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-opt]"); if (o) quizAct("pick", +o.dataset.opt);
+  const z = e.target.closest("[data-qz]"); if (z) quizAct(z.dataset.qz);
+});
+document.addEventListener("keydown", e => {
+  if (!QZ || !$("#quiz") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const ae = document.activeElement;
+  if (/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
+  if (/^[1-4]$/.test(e.key)) { e.preventDefault(); quizAct("pick", +e.key - 1); }
+  else if ((e.key === "Enter" || e.key === "ArrowRight") && (ae === document.body || ae.matches(".qcard,[data-qz=next]"))) { e.preventDefault(); quizAct("next"); }
+});
+
+/* ---------- router ---------- */
+function route() { render(); }
+let prevH = null;
+function render() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  termSeen = new Set();
+  let html, r = "beranda", after = null;
+  let m;
+  if (!h || h === "beranda") { html = viewHome(); after = drawCar; }
+  else if (h === "lampu") { html = viewLights(); r = "lampu"; }
+  else if ((m = h.match(/^lampu-(.+)$/))) { html = viewLights(m[1]); r = "lampu"; }
+  else if (h === "cara") { html = viewHowto(); r = "cara"; }
+  else if ((m = h.match(/^cara-(.+)$/))) { markDone(m[1]); html = viewTask(m[1]); r = "cara"; }
+  else if (h === "kuis") { html = viewQuiz(prevH !== "kuis"); r = ""; }
+  else if (h === "mulai") { html = viewStarter(); r = ""; }
+  else if (h === "darurat") { html = viewEmergency(); r = "darurat"; }
+  else if (h === "topik") { html = viewTopics(); r = "topik"; }
+  else if ((m = h.match(/^topik-(.+)$/))) { html = viewTopics(m[1]); r = "topik"; }
+  else if ((m = h.match(/^bagian-(.+?)(?:--(\d+))?$/))) { html = viewSection(m[1]); r = "topik"; if (m[2]) after = () => { const el = document.getElementById("topic-" + m[2]); if (el) el.scrollIntoView({ block: "start" }); }; }
+  else if (h === "istilah") { html = viewGlossary(); r = "topik"; }
+  else if ((m = h.match(/^tips(?:--(.+))?$/))) { html = viewTips(); r = "tips"; if (m[1]) after = () => { const el = document.getElementById("tip-" + m[1]); if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "start" }); } }; }
+  else if ((m = h.match(/^halaman-(\d+)$/))) { html = viewPage(+m[1]); r = ""; after = showPage; }
+  else html = notFound();
+  const keepScroll = /^lampu-/.test(h) && $(".lgrid");
+  if (!keepScroll) { app.innerHTML = html; if (!/^(bagian-.+|tips)--/.test(h)) scrollTo(0, 0); }
+  else { const l = h.slice(6); setTimeout(() => openLight(l), 0); }
+  if (!/^lampu-/.test(h) && !$("#sheet").hidden) { $("#sheet").hidden = true; }
+  document.querySelectorAll("[data-r]").forEach(a => a.classList.toggle("on", a.dataset.r === r));
+  if (!keepScroll && prevH !== null && h !== prevH && !(/^lampu/.test(h) && /^lampu/.test(prevH))) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); }
+  prevH = h;
+  if (after) after();
+}
+addEventListener("hashchange", route);
+/* artifact hot reload keeps a quiz in progress (does nothing outside the artifact viewer) */
+function start(d) { if (d && quizOK(d.quiz)) QZ = d.quiz; render(); }
+try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ quiz: QZ })); } catch (_) {}
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>

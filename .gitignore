@@ -1,0 +1,7 @@
+# Not published: the original manual's page images and full page text (kept locally only)
+pages/
+pages-data.full.js
+# Local notes and test files
+CATATAN-PENINJAU.md
+zz-*
+.DS_Store
