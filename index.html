@@ -157,7 +157,7 @@ main{min-height:70vh}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .carinfo{min-height:58px;display:flex;align-items:center;gap:12px;padding:10px 6px 2px;flex-wrap:wrap}
 .carinfo b{font-size:17px}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tile{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:150px}
 .tile:hover{text-decoration:none;border-color:var(--acc);box-shadow:var(--shadow)}
 .tile h3{font-size:19px}
@@ -353,7 +353,7 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 @media (max-width:900px){
   .nav{display:none}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:650;color:var(--mute);padding:4px 0;min-height:44px;justify-content:center}
+  .tabbar a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:650;color:var(--mute);padding:4px 0;min-height:44px;justify-content:center;white-space:nowrap}
   .tabbar a.on{color:var(--acc)}
   .tabbar svg{width:22px;height:22px}
   body{padding-bottom:70px}
@@ -366,7 +366,10 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 }
 @media (max-width:600px){
   .logo span{display:none}
-  .tiles{gap:10px}.tile{min-height:0;padding:14px}
+  .tiles{gap:10px}.tile{min-height:0;padding:14px;gap:6px}.tile h3{font-size:17px}.tile p{font-size:14px;line-height:1.4}.tile .ic img{width:26px;height:26px;padding:2px}.tile .ic{gap:4px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
+  .paintrow{gap:6px}.paintrow>span{flex-basis:100%}.paintrow button{padding:3px 9px 3px 3px;font-size:13px;gap:5px}
+  .sres{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
   .intro{font-size:17px}
   .lgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
   .s3d{aspect-ratio:4/3}
@@ -423,6 +426,7 @@ th{font-size:13px;color:var(--mute);font-weight:700}
   <a href="#lampu" data-r="lampu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>Lampu</a>
   <a href="#cara" data-r="cara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg>Cara</a>
   <a href="#darurat" data-r="darurat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16v.5" stroke-linecap="round"/></svg>Darurat</a>
+  <a href="#tips" data-r="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Tips</a>
   <a href="#topik" data-r="topik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Topik</a>
 </nav>
 <div class="sheet" id="sheet" hidden><div class="sheetin" id="sheetin" role="dialog" aria-modal="true"></div></div>
@@ -582,7 +586,7 @@ function viewHome() {
   return `<section class="band heroband"><div class="wrap hero">
     <div><h1>Ada yang bisa dibantu dengan mobil Anda?</h1>
       <p class="lead">Buku panduan pemilik Chery Q, ditulis ulang supaya cepat dicari dan mudah dipahami. Bukan terbitan resmi Chery.</p>
-      <form class="bigsearch" id="hsf"><input id="hq" type="search" placeholder="Cari: tekanan ban, cara isi daya, lampu merah…" aria-label="Cari di panduan"></form>
+      <form class="bigsearch" id="hsf"><input id="hq" type="search" placeholder="${matchMedia("(max-width:600px)").matches ? "Cari: tekanan ban, isi daya…" : "Cari: tekanan ban, cara isi daya, lampu merah…"}" aria-label="Cari di panduan"></form>
       <div class="chips">${G.quick.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
       <div class="paintrow"><span>Warna mobil Anda:</span>${PAINTS.filter(p => p.id !== "std").map(p => paintBtn(p)).join("")}</div>
     </div>
@@ -590,10 +594,11 @@ function viewHome() {
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap tiles">
     <a class="tile" href="#lampu"><h3>Lampu peringatan menyala?</h3><p>Cari lampunya dari gambar, lalu lihat artinya dan apa yang perlu dilakukan.</p><div class="ic">${sample.map(l => `<img src="${ICON(l.icon)}" alt="">`).join("")}</div></a>
-    <a class="tile red" href="#darurat"><h3>Darurat</h3><p>${esc((G.emergency || []).map(id => (SEC.get(id) || {}).plainTitle).filter(Boolean).join(", ") || "Langkah saat keadaan darurat.")}</p></a>
+    <a class="tile red" href="#darurat"><h3>Darurat</h3><p>Tabrakan, ban bermasalah, kebakaran, mogok, derek, dan nomor penting.</p></a>
     <a class="tile" href="#cara"><h3>Cara melakukan…</h3><p>${TASKS.length} panduan langkah demi langkah, dari mengisi daya sampai mengganti sekering.</p></a>
-    <a class="tile" href="#spklu"><h3>Peta SPKLU</h3><p>Stasiun pengisian umum di seluruh Indonesia. Cari yang terdekat dari lokasi Anda.</p></a>
-    <a class="tile" href="#istilah"><h3>Kamus istilah</h3><p>${G.glossary.length} istilah teknis dan nama fitur, dijelaskan dengan kata sederhana.</p></a>
+    <a class="tile" href="#tips"><h3>Tips</h3><p>Kebiasaan kecil agar baterai awet dan mobil nyaman dipakai.</p></a>
+    <a class="tile" href="#spklu"><h3>Peta SPKLU</h3><p>Stasiun pengisian umum di seluruh Indonesia, dan yang terdekat dari Anda.</p></a>
+    <a class="tile" href="#istilah"><h3>Kamus istilah</h3><p>${G.glossary.length} istilah teknis, dijelaskan dengan kata sederhana.</p></a>
   </div></section>
   ${common.length ? `<section class="band" style="padding-top:0"><div class="wrap"><h2>Paling sering dibutuhkan</h2><div class="list">${common.map(t => `<a class="li" href="#cara-${esc(t.id)}">${esc(t.title)} <small>${esc((SEC.get(t.sec) || {}).plainTitle || "")}</small></a>`).join("")}</div></div></section>` : ""}
   <section class="band" style="padding-top:0"><div class="wrap"><h2>Semua topik</h2>${chapGrid()}</div></section>
@@ -677,7 +682,7 @@ function viewTopics(cid) {
   return `<section class="band"><div class="read">
     <div class="crumb"><a href="#">Beranda</a>${cid ? ` › <a href="#topik">Semua topik</a>` : ""}</div>
     <h1>${cid && chs[0] ? esc(chs[0].plain) : "Semua topik"}</h1>
-    ${cid ? "" : `<p class="mute" style="margin:8px 0 0">Lihat juga: <a href="#mulai">Mulai di sini</a> · <a href="#kuis">Kuis</a> · <a href="#tips">Tips</a> · <a href="#istilah">Kamus istilah</a></p>`}
+    ${cid ? "" : `<p class="mute" style="margin:8px 0 0">Lihat juga: <a href="#mulai">Mulai di sini</a> · <a href="#kuis">Kuis</a> · <a href="#tips">Tips</a> · <a href="#spklu">Peta SPKLU</a> · <a href="#istilah">Kamus istilah</a></p>`}
     ${chs.map(c => `<div class="block"><h2>${esc(c.plain)} <span class="mute" style="font-size:15px;font-weight:600">${esc(c.title)}</span></h2>
       ${c.secs.map(id => SEC.get(id)).filter(Boolean).map(s => `<a class="li" href="#bagian-${esc(s.id)}"><span><b>${esc(s.plainTitle)}</b><br><small style="margin:0;color:var(--mute);white-space:normal">${esc(s.intro)}</small></span></a>`).join("")}</div>`).join("")}
   </div></section>${footer()}`;
@@ -1157,7 +1162,7 @@ function runSearch() {
   const pageHits = window.MANUAL ? pageSearch(q) : [];
   if (pageHits.length) html += `<div class="sg">Di buku asli</div>` + pageHits.slice(0, 3).map(p => `<a class="si" href="#halaman-${p}"><span><b>Halaman ${esc(label(p))}</b><small>${esc((SEC.get(pageSec.get(p)) || {}).plainTitle || "")}</small></span></a>`).join("");
   if (!r.length) html = `<div class="sg">Tidak ada hasil yang cocok untuk semua kata. Hasil terdekat:</div>` + html;
-  sres.innerHTML = html; sres.hidden = false; sel = -1;
+  sres.innerHTML = html; placeSres(); sres.hidden = false; sel = -1;
 }
 let pageToks = null;
 function pageSearch(q) {
@@ -1166,6 +1171,17 @@ function pageSearch(q) {
   pageToks.forEach((tk, i) => { if (!tk || (i >= 5 && i <= 11) || (i >= 322 && i <= 325)) return; if (gs.every(g => hits(tk, g))) res.push([i + 1, gs.reduce((a, g) => a + hits(tk, g), 0)]); });
   return res.sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
+// on a phone the box is narrow, so the results take the screen width instead of the box's
+const narrow = matchMedia("(max-width:600px)");
+function placeSres() {
+  if (!narrow.matches) { sres.style.left = sres.style.right = ""; return; }
+  const box = qEl.parentNode.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+  sres.style.left = (8 - box.left) + "px"; sres.style.right = (box.right - vw + 8) + "px";
+}
+function fitPlaceholder() { qEl.placeholder = narrow.matches ? "Cari…" : "Cari: tekanan ban, cara isi daya, lampu merah…"; placeSres(); }
+fitPlaceholder();
+narrow.addEventListener ? narrow.addEventListener("change", fitPlaceholder) : narrow.addListener(fitPlaceholder);
+addEventListener("resize", placeSres);
 qEl.addEventListener("input", () => { clearTimeout(sTimer); sTimer = setTimeout(runSearch, 120); });
 qEl.addEventListener("focus", () => { if (qEl.value.trim()) runSearch(); });
 qEl.addEventListener("keydown", e => {
